@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SaaS Price DB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+    <div id="app"></div>
+    
+    <script>
+        // Simple vanilla JS dashboard
+        const app = document.getElementById('app');
+        
+        // Check for magic link token
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
+        
+        if (token) {
+            app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white">Verifying access...</div></div>';
+            
+            // Verify token and show dashboard
+            fetch('https://api.saaspricedb.com/auth/verify-magic-link', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token })
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.access_token) {
+                    localStorage.setItem('access_token', data.access_token);
+                    window.location.href = '/dashboard.html';
+                }
+            });
+        } else {
+            // Show login or dashboard
+            showDashboard();
+        }
+        
+        function showDashboard() {
+            const accessToken = localStorage.getItem('access_token');
+            
+            if (!accessToken) {
+                showLogin();
+                return;
+            }
+            
+            fetch('https://api.saaspricedb.com/dashboard/me', {
+                headers: { 'Authorization': `Bearer ${accessToken}` }
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.email) {
+                    renderDashboard(data);
+                } else {
+                    showLogin();
+                }
+            })
+            .catch(() => showLogin());
+        }
+        
+        function showLogin() {
+            app.innerHTML = `
+                <div class="flex items-center justify-center min-h-screen p-4">
+                    <div class="max-w-md w-full bg-slate-800/50 backdrop-blur-sm border border-purple-500/20 rounded-2xl p-8">
+                        <h1 class="text-3xl font-bold text-white mb-6 text-center">Customer Login</h1>
+                        <input type="email" id="email" placeholder="your@email.com" 
+                               class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white mb-4">
+                        <button onclick="requestMagicLink()" 
+                                class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">
+                            Send Magic Link
+                        </button>
+                        <p class="text-gray-400 text-sm text-center mt-4">We'll email you a secure login link</p>
+                        <div id="message" class="mt-4 text-center"></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderDashboard(data) {
+            app.innerHTML = `
+                <nav class="border-b border-purple-500/20 bg-slate-900/50 px-6 py-4">
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-2xl font-bold text-white">SaaS Price DB</h1>
+                        <button onclick="logout()" class="text-gray-300 hover:text-white">Logout</button>
+                    </div>
+                </nav>
+                
+                <div class="max-w-7xl mx-auto px-6 py-12">
+                    <h2 class="text-4xl font-bold text-white mb-2">Welcome back!</h2>
+                    <p class="text-gray-400 mb-8">${data.email}</p>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-6">
+                            <p class="text-gray-400 text-sm mb-2">Plan</p>
+                            <p class="text-3xl font-bold text-white capitalize">${data.plan_name}</p>
+                        </div>
+                        <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-6">
+                            <p class="text-gray-400 text-sm mb-2">Requests Used</p>
+                            <p class="text-3xl font-bold text-white">${data.monthly_requests} / ${data.max_requests}</p>
+                        </div>
+                        <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-6">
+                            <p class="text-gray-400 text-sm mb-2">Remaining</p>
+                            <p class="text-3xl font-bold text-purple-400">${data.requests_remaining}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-white mb-4">Your API Key</h3>
+                        <div class="bg-slate-900 rounded-lg p-4 mb-4">
+                            <code class="text-purple-300 font-mono text-sm">${data.api_key}</code>
+                            <button onclick="copyKey('${data.api_key}')" 
+                                    class="ml-4 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded">
+                                Copy
+                            </button>
+                        </div>
+                        <div id="copy-message" class="text-green-400 text-sm"></div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <a href="https://api.saaspricedb.com/docs" target="_blank"
+                           class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-6 hover:border-purple-500/40 block">
+                            <h3 class="text-xl font-bold text-white mb-2">API Documentation</h3>
+                            <p class="text-gray-400">View interactive API docs →</p>
+                        </a>
+                        <button onclick="openBilling()" 
+                                class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-6 hover:border-purple-500/40 text-left">
+                            <h3 class="text-xl font-bold text-white mb-2">Manage Billing</h3>
+                            <p class="text-gray-400">Update payment or cancel →</p>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        window.requestMagicLink = async function() {
+            const email = document.getElementById('email').value;
+            const msg = document.getElementById('message');
+            
+            msg.innerHTML = '<p class="text-gray-400">Sending...</p>';
+            
+            try {
+                const r = await fetch('https://api.saaspricedb.com/auth/request-magic-link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                
+                const data = await r.json();
+                
+                if (r.ok) {
+                    msg.innerHTML = '<p class="text-green-400">Magic link sent! Check your email.</p>';
+                } else {
+                    msg.innerHTML = `<p class="text-red-400">${data.detail}</p>`;
+                }
+            } catch (e) {
+                msg.innerHTML = '<p class="text-red-400">Error sending link</p>';
+            }
+        };
+        
+        window.copyKey = function(key) {
+            navigator.clipboard.writeText(key);
+            document.getElementById('copy-message').textContent = 'Copied!';
+            setTimeout(() => {
+                document.getElementById('copy-message').textContent = '';
+            }, 2000);
+        };
+        
+        window.logout = function() {
+            localStorage.removeItem('access_token');
+            window.location.reload();
+        };
+        
+        window.openBilling = async function() {
+            const token = localStorage.getItem('access_token');
+            const r = await fetch('https://api.saaspricedb.com/dashboard/billing-portal', {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await r.json();
+            if (data.url) window.location.href = data.url;
+        };
+    </script>
+</body>
+</html>
