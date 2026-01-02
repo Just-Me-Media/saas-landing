@@ -1,65 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - SaaS Price DB</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
     <div id="app"></div>
-    
+
     <script>
         // Simple vanilla JS dashboard
         const app = document.getElementById('app');
-        
+
         // Check for magic link token
         const params = new URLSearchParams(window.location.search);
         const token = params.get('token');
-        
+
         if (token) {
             app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white">Verifying access...</div></div>';
-            
+
             // Verify token and show dashboard
-            fetch('https://api.saaspricedb.com/auth/verify-magic-link', {
+            fetch('https://saaspricingapi.onrender.com/auth/verify-magic-link', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token })
             })
-            .then(r => r.json())
-            .then(data => {
-                if (data.access_token) {
-                    localStorage.setItem('access_token', data.access_token);
-                    window.location.href = '/dashboard.html';
-                }
-            });
+                .then(r => r.json())
+                .then(data => {
+                    if (data.access_token) {
+                        localStorage.setItem('access_token', data.access_token);
+                        window.location.href = '/dashboard.html';
+                    }
+                });
         } else {
             // Show login or dashboard
             showDashboard();
         }
-        
+
         function showDashboard() {
             const accessToken = localStorage.getItem('access_token');
-            
+
             if (!accessToken) {
                 showLogin();
                 return;
             }
-            
+
             fetch('https://api.saaspricedb.com/dashboard/me', {
                 headers: { 'Authorization': `Bearer ${accessToken}` }
             })
-            .then(r => r.json())
-            .then(data => {
-                if (data.email) {
-                    renderDashboard(data);
-                } else {
-                    showLogin();
-                }
-            })
-            .catch(() => showLogin());
+                .then(r => r.json())
+                .then(data => {
+                    if (data.email) {
+                        renderDashboard(data);
+                    } else {
+                        showLogin();
+                    }
+                })
+                .catch(() => showLogin());
         }
-        
+
         function showLogin() {
             app.innerHTML = `
                 <div class="flex items-center justify-center min-h-screen p-4">
@@ -77,7 +79,7 @@
                 </div>
             `;
         }
-        
+
         function renderDashboard(data) {
             app.innerHTML = `
                 <nav class="border-b border-purple-500/20 bg-slate-900/50 px-6 py-4">
@@ -133,22 +135,22 @@
                 </div>
             `;
         }
-        
-        window.requestMagicLink = async function() {
+
+        window.requestMagicLink = async function () {
             const email = document.getElementById('email').value;
             const msg = document.getElementById('message');
-            
+
             msg.innerHTML = '<p class="text-gray-400">Sending...</p>';
-            
+
             try {
                 const r = await fetch('https://api.saaspricedb.com/auth/request-magic-link', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email })
                 });
-                
+
                 const data = await r.json();
-                
+
                 if (r.ok) {
                     msg.innerHTML = '<p class="text-green-400">Magic link sent! Check your email.</p>';
                 } else {
@@ -158,21 +160,21 @@
                 msg.innerHTML = '<p class="text-red-400">Error sending link</p>';
             }
         };
-        
-        window.copyKey = function(key) {
+
+        window.copyKey = function (key) {
             navigator.clipboard.writeText(key);
             document.getElementById('copy-message').textContent = 'Copied!';
             setTimeout(() => {
                 document.getElementById('copy-message').textContent = '';
             }, 2000);
         };
-        
-        window.logout = function() {
+
+        window.logout = function () {
             localStorage.removeItem('access_token');
             window.location.reload();
         };
-        
-        window.openBilling = async function() {
+
+        window.openBilling = async function () {
             const token = localStorage.getItem('access_token');
             const r = await fetch('https://api.saaspricedb.com/dashboard/billing-portal', {
                 headers: { 'Authorization': `Bearer ${token}` }
@@ -182,4 +184,5 @@
         };
     </script>
 </body>
+
 </html>
