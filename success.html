@@ -37,11 +37,11 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="/dashboard.html"
+                <a href="/dashboard.html" id="dashboardBtn"
                     class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-all">
                     Go to Dashboard
                 </a>
-                <a href="https://api.saaspricedb.com/docs"
+                <a href="https://saaspricingapi.onrender.com/docs"
                     class="px-8 py-4 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-semibold transition-all">
                     View API Docs
                 </a>
@@ -75,6 +75,11 @@
                         const data = await response.json();
                         document.getElementById('apiKey').innerText = data.api_key;
                         document.getElementById('userEmail').innerText = data.email;
+
+                        // Update dashboard button with magic link token for instant login
+                        if (data.dashboard_token) {
+                            document.getElementById('dashboardBtn').href = `/dashboard.html?token=${data.dashboard_token}`;
+                        }
                         return;
                     }
                     if (response.status === 404) {
