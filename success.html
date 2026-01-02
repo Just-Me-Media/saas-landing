@@ -1,52 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment Successful - SaaS Price DB</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen flex items-center justify-center">
+
+<body
+    class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen flex items-center justify-center">
     <div class="max-w-2xl mx-auto px-4 text-center">
         <div class="bg-slate-800/50 backdrop-blur-sm border border-green-500/30 rounded-2xl p-12">
             <svg class="w-20 h-20 text-green-500 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            
+
             <h1 class="text-4xl font-bold text-white mb-4">Payment Successful! 🎉</h1>
             <p class="text-xl text-gray-300 mb-8">Welcome to SaaS Price DB</p>
-            
+
             <div class="bg-slate-900 rounded-lg p-6 mb-8 text-left">
-                <h2 class="text-lg font-semibold text-white mb-4">What happens next:</h2>
-                <ul class="space-y-3 text-gray-300">
-                    <li class="flex items-start">
-                        <span class="text-green-500 mr-2">1.</span>
-                        Check your email (within 5 minutes) for your unique API key
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-green-500 mr-2">2.</span>
-                        Use the API key in your requests header: <code class="bg-slate-800 px-2 py-1 rounded text-purple-300">X-API-Key: your_key</code>
-                    </li>
-                    <li class="flex items-start">
-                        <span class="text-green-500 mr-2">3.</span>
-                        Check out the docs to get started
-                    </li>
-                </ul>
+                <h2 class="text-lg font-semibold text-white mb-2">Your API Key</h2>
+                <div id="apiKeyContainer"
+                    class="flex items-center gap-2 bg-slate-800 p-4 rounded-lg border border-purple-500/30">
+                    <code id="apiKey" class="text-purple-300 font-mono break-all">Loading your key...</code>
+                    <button onclick="copyKey()" class="ml-auto text-gray-400 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+                <p id="copyStatus" class="text-xs text-purple-400 mt-2 h-4"></p>
             </div>
-            
+
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://api.saaspricedb.com/docs" class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-all">
+                <a href="/dashboard.html"
+                    class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-all">
+                    Go to Dashboard
+                </a>
+                <a href="https://api.saaspricedb.com/docs"
+                    class="px-8 py-4 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-semibold transition-all">
                     View API Docs
                 </a>
-                <a href="mailto:contact@saaspricedb.com" class="px-8 py-4 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-semibold transition-all">
-                    Contact Support
-                </a>
             </div>
-            
+
             <p class="text-gray-400 mt-8 text-sm">
-                Didn't receive the email? Check your spam folder or contact us at contact@saaspricedb.com
+                We've also sent a copy to <span id="userEmail" class="text-gray-300 font-medium font-mono text-xs">your
+                    email</span>.
             </p>
         </div>
     </div>
+
+    <script>
+        const API_BASE = "https://api.saaspricedb.com";
+
+        async function fetchApiKey() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sessionId = urlParams.get('session_id');
+
+            if (!sessionId) {
+                document.getElementById('apiKey').innerText = "Session not found. Check your email.";
+                return;
+            }
+
+            try {
+                // Poll for key in case webhook is slightly slow
+                let retries = 5;
+                while (retries > 0) {
+                    const response = await fetch(`${API_BASE}/get-api-key?session_id=${sessionId}`);
+                    if (response.ok) {
+                        const data = await response.json();
+                        document.getElementById('apiKey').innerText = data.api_key;
+                        document.getElementById('userEmail').innerText = data.email;
+                        return;
+                    }
+                    if (response.status === 404) {
+                        retries--;
+                        await new Promise(r => setTimeout(r, 2000));
+                        continue;
+                    }
+                    break;
+                }
+                document.getElementById('apiKey').innerText = "Key is taking a moment. Please check your email!";
+            } catch (error) {
+                console.error("Error fetching key:", error);
+                document.getElementById('apiKey').innerText = "Connection error. Please check your email.";
+            }
+        }
+
+        function copyKey() {
+            const key = document.getElementById('apiKey').innerText;
+            if (key.includes("...")) return;
+            navigator.clipboard.writeText(key);
+            const status = document.getElementById('copyStatus');
+            status.innerText = "✓ Copied to clipboard";
+            setTimeout(() => status.innerText = "", 2000);
+        }
+
+        fetchApiKey();
+    </script>
 </body>
+
 </html>
