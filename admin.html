@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Pricing - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-purple-400">👑 Admin Success Center</h1>
+            <div class="flex gap-4">
+                <input type="password" id="adminKey" placeholder="Admin Key"
+                    class="bg-gray-800 border border-gray-700 rounded px-4 py-2">
+                <button onclick="loadUsers()"
+                    class="bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded font-bold">Refresh</button>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl border border-gray-700">
+            <table class="w-full text-left">
+                <thead class="bg-gray-900 text-gray-400">
+                    <tr>
+                        <th class="p-4">Email</th>
+                        <th class="p-4">Plan</th>
+                        <th class="p-4">API Key</th>
+                        <th class="p-4">Usage (Used/Max)</th>
+                        <th class="p-4">Created</th>
+                        <th class="p-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userTable">
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-gray-500">Enter Admin Key and Click Refresh</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://api.saaspricedb.com/admin";
+
+        async function loadUsers() {
+            const key = document.getElementById('adminKey').value;
+            if (!key) return alert("Please enter Admin Key");
+
+            try {
+                const res = await fetch(`${API_URL}/users`, {
+                    headers: { 'X-Admin-Key': key }
+                });
+
+                if (!res.ok) throw new Error("Unauthorized");
+
+                const users = await res.json();
+                renderTable(users);
+            } catch (e) {
+                alert("Access Denied. Check Admin Key.");
+            }
+        }
+
+        function renderTable(users) {
+            const tbody = document.getElementById('userTable');
+            tbody.innerHTML = users.map(user => `
+                <tr class="border-t border-gray-700 hover:bg-gray-750">
+                    <td class="p-4 font-mono">${user.email}</td>
+                    <td class="p-4"><span class="px-2 py-1 rounded bg-blue-900 text-blue-300 text-xs uppercase font-bold">${user.plan}</span></td>
+                    <td class="p-4">
+                        <code class="bg-black p-1 rounded text-purple-300 text-xs cursor-pointer" onclick="navigator.clipboard.writeText('${user.api_key}')">
+                            ${user.api_key.substring(0, 15)}...
+                        </code>
+                    </td>
+                    <td class="p-4 font-bold ${getUsageColor(user.usage)}">${user.usage}</td>
+                    <td class="p-4 text-gray-400 text-sm">${user.created}</td>
+                    <td class="p-4">
+                        <button onclick="resetUsage(${user.id}, '${user.email}')" class="text-xs bg-red-900 hover:bg-red-700 text-red-200 px-3 py-1 rounded transition">
+                            Reset Usage
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getUsageColor(usageStr) {
+            const [used, max] = usageStr.split("/").map(Number);
+            const pct = used / max;
+            if (pct > 0.9) return "text-red-500";
+            if (pct > 0.7) return "text-yellow-500";
+            return "text-green-500";
+        }
+
+        async function resetUsage(userId, email) {
+            if (!confirm(`Reset usage for ${email} to 0?`)) return;
+            const key = document.getElementById('adminKey').value;
+
+            await fetch(`${API_URL}/users/${userId}/reset`, {
+                method: 'POST',
+                headers: { 'X-Admin-Key': key }
+            });
+            loadUsers();
+            alert("Usage reset!");
+        }
+    </script>
+</body>
+
+</html>
