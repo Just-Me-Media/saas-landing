@@ -69,9 +69,22 @@
                     <td class="p-4 font-mono">${user.email}</td>
                     <td class="p-4"><span class="px-2 py-1 rounded bg-blue-900 text-blue-300 text-xs uppercase font-bold">${user.plan}</span></td>
                     <td class="p-4">
-                        <code class="bg-black p-1 rounded text-purple-300 text-xs cursor-pointer" onclick="navigator.clipboard.writeText('${user.api_key}')">
-                            ${user.api_key.substring(0, 15)}...
-                        </code>
+                        <div class="flex items-center gap-2">
+                            <code class="bg-black p-1 rounded text-purple-300 text-xs font-mono" id="key-${user.id}">
+                                ${user.api_key.substring(0, 15)}...
+                            </code>
+                            <button onclick="copyToClipboard('${user.api_key}', this)" class="text-gray-400 hover:text-white transition" title="Copy Key">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="Wait for copy...M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                                </svg>
+                            </button>
+                            <button onclick="toggleKey('${user.api_key}', ${user.id}, this)" class="text-gray-400 hover:text-white transition" title="Show/Hide Key">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </button>
+                        </div>
                     </td>
                     <td class="p-4 font-bold ${getUsageColor(user.usage)}">${user.usage}</td>
                     <td class="p-4 text-gray-400 text-sm">${user.created}</td>
@@ -102,6 +115,27 @@
             });
             loadUsers();
             alert("Usage reset!");
+        }
+
+        function toggleKey(fullKey, userId, btn) {
+            const code = document.getElementById(`key-${userId}`);
+            const isHidden = code.innerText.includes('...');
+            if (isHidden) {
+                code.innerText = fullKey;
+                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" /></svg>`;
+            } else {
+                code.innerText = fullKey.substring(0, 15) + '...';
+                btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`;
+            }
+        }
+
+        async function copyToClipboard(text, btn) {
+            await navigator.clipboard.writeText(text);
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>`;
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
         }
     </script>
 </body>
