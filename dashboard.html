@@ -48,7 +48,7 @@
                 return;
             }
 
-            fetch('https://api.saaspricedb.com/dashboard/me', {
+            fetch('https://saaspricingapi.onrender.com/dashboard/me', {
                 headers: { 'Authorization': `Bearer ${accessToken}` }
             })
                 .then(r => r.json())
@@ -207,7 +207,7 @@
             msg.innerHTML = '<p class="text-gray-400">Sending...</p>';
 
             try {
-                const r = await fetch('https://api.saaspricedb.com/auth/request-magic-link', {
+                const r = await fetch('https://saaspricingapi.onrender.com/auth/request-magic-link', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email })
