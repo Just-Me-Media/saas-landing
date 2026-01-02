@@ -36,6 +36,12 @@
                 <p id="copyStatus" class="text-xs text-purple-400 mt-2 h-4"></p>
             </div>
 
+            <div id="redirectContainer" class="hidden mb-8">
+                <p class="text-purple-400 font-medium animate-pulse">
+                    Setting up your workspace... Redirecting in <span id="countdown">5</span>s
+                </p>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="/dashboard.html" id="dashboardBtn"
                     class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-all">
@@ -78,7 +84,9 @@
 
                         // Update dashboard button with magic link token for instant login
                         if (data.dashboard_token) {
-                            document.getElementById('dashboardBtn').href = `/dashboard.html?token=${data.dashboard_token}`;
+                            const dashboardUrl = `/dashboard.html?token=${data.dashboard_token}`;
+                            document.getElementById('dashboardBtn').href = dashboardUrl;
+                            startRedirect(dashboardUrl);
                         }
                         return;
                     }
@@ -94,6 +102,22 @@
                 console.error("Error fetching key:", error);
                 document.getElementById('apiKey').innerText = "Connection error. Please check your email.";
             }
+        }
+
+        function startRedirect(url) {
+            const container = document.getElementById('redirectContainer');
+            const countdownEl = document.getElementById('countdown');
+            container.classList.remove('hidden');
+
+            let timeLeft = 5;
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownEl.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    window.location.href = url;
+                }
+            }, 1000);
         }
 
         function copyKey() {
