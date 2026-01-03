@@ -100,7 +100,7 @@
         </div>
 
         <!-- Pricing Cards (MOVED UP) -->
-        <div id="pricing" class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
+        <div id="pricing" class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
             <!-- Starter -->
             <div class="bg-slate-800/50 border-2 border-purple-500/30 rounded-2xl p-8 relative">
                 <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold">
@@ -175,9 +175,7 @@
                     <li class="flex items-start text-white font-medium">
                         <span class="text-purple-400 mr-3 text-lg">📈</span>
                         <div>
-                            <p>Historical Price Auditing <span
-                                    class="ml-2 bg-purple-500/20 text-purple-300 text-[10px] px-2 py-0.5 rounded border border-purple-400/30 uppercase tracking-widest">Enterprise</span>
-                            </p>
+                            <p>Historical Price Auditing</p>
                             <p class="text-xs text-purple-300/80 font-bold">Included in Pro - Launch Sale Exclusive!</p>
                         </div>
                     </li>
@@ -202,18 +200,55 @@
                             <p class="text-xs text-gray-400">Direct Slack access to our engineers</p>
                         </div>
                     </li>
-                    <li class="flex items-start text-white font-medium">
-                        <span class="text-purple-400 mr-3 text-lg">📜</span>
-                        <div>
-                            <p>99.9% Uptime SLA</p>
-                            <p class="text-xs text-gray-400">Legally binding uptime guarantee</p>
-                        </div>
-                    </li>
                 </ul>
 
                 <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')"
                     class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg shadow-xl hover:shadow-purple-500/20 transition-all">
                     Unlock Pro Features
+                </button>
+            </div>
+
+            <!-- Enterprise Card -->
+            <div class="bg-slate-800/30 border-2 border-slate-700/50 rounded-2xl p-8 relative flex flex-col group">
+                <div
+                    class="absolute -top-3 left-1/2 -translate-x-1/2 bg-slate-700 text-gray-400 px-4 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase border border-white/5">
+                    Coming Soon
+                </div>
+
+                <h3 class="text-2xl font-bold text-gray-400 mb-2">Enterprise</h3>
+
+                <div class="mb-4">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-4xl font-extrabold text-gray-500">Custom</span>
+                    </div>
+                    <p class="text-xs text-gray-500">Tailored to your organization</p>
+                </div>
+
+                <p class="text-gray-500 text-sm mb-6 italic">Scaling beyond millions of requests? Custom data
+                    requirements?</p>
+
+                <ul class="space-y-3 mb-8 opacity-40 grayscale">
+                    <li class="flex items-start text-gray-400 text-xs">
+                        <span class="text-gray-600 mr-2">✓</span>
+                        Unlimited API throughput
+                    </li>
+                    <li class="flex items-start text-gray-400 text-xs">
+                        <span class="text-gray-600 mr-2">✓</span>
+                        Custom data extraction logic
+                    </li>
+                    <li class="flex items-start text-gray-400 text-xs">
+                        <span class="text-gray-600 mr-2">✓</span>
+                        Legal & Compliance review
+                    </li>
+                    <li class="flex items-start text-gray-400 text-xs">
+                        <span class="text-gray-600 mr-2">✓</span>
+                        On-premise deployment option
+                    </li>
+                </ul>
+
+                <button disabled
+                    class="w-full mt-auto py-3 bg-slate-700/30 text-gray-500 rounded-lg font-semibold cursor-not-allowed border border-slate-600/20">
+                    Contact Sales
                 </button>
             </div>
         </div>

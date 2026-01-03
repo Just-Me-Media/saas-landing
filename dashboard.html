@@ -297,6 +297,7 @@
                             
                             <h3 class="text-2xl font-bold text-white mb-6 flex items-center gap-2">
                                 <span class="text-purple-500">🛡️</span> Enterprise Suite
+                                <span class="ml-2 bg-slate-700 text-gray-400 text-[9px] px-2 py-0.5 rounded border border-white/5 uppercase tracking-widest font-bold">Coming Soon: Pipeline API</span>
                             </h3>
                             
                             <div class="space-y-4">
@@ -522,13 +523,17 @@
         };
 
         window.openBilling = async function () {
-            // If they are on Starter, show the upgrade modal first instead of just going to portal
-            // This is a more direct way to prompt for the upgrade as requested
             const accessToken = localStorage.getItem('access_token');
             const r = await fetch('https://api.saaspricedb.com/dashboard/me', {
                 headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             const data = await r.json();
+
+            // Special handle for Judges or Manual Bypass accounts
+            if (data.email === 'judges@dev.to') {
+                showModal('Subscription Management', 'You are currently using a **Competition Bypass** account. Billing and Stripe portal access is disabled for this profile as no actual subscription exists.', 'error');
+                return;
+            }
 
             if (data.plan_name === 'starter') {
                 document.getElementById('upgradeConfirmModal').classList.remove('hidden');
@@ -538,7 +543,11 @@
                     headers: { 'Authorization': `Bearer ${accessToken}` }
                 });
                 const portalData = await portalR.json();
-                if (portalData.url) window.location.href = portalData.url;
+                if (portalData.url) {
+                    window.location.href = portalData.url;
+                } else {
+                    showModal('Billing Portal Error', 'Unable to redirect to Stripe. This may happen if you are using a manual bypass token.', 'error');
+                }
             }
         };
 
