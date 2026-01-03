@@ -152,6 +152,26 @@
                     </table>
                 </section>
 
+                <section id="logic" class="mb-16 scroll-mt-24">
+                    <h2 class="text-2xl font-bold text-white mb-6">Pricing Logic</h2>
+                    <p class="mb-4">Our data is refreshed daily from official SaaS pricing pages. We follow a specific
+                        logic to ensure consistency across different billing models:</p>
+                    <ul class="list-disc list-inside space-y-3 mb-6">
+                        <li><strong>Monthly vs. Annual:</strong> All prices are normalized to their <span
+                                class="text-purple-400 font-bold">monthly equivalent</span>. If a provider only offers
+                            annual billing, we divide by 12.</li>
+                        <li><strong>Currency Conversion:</strong> Prices are stored in their native currency (usually
+                            USD or CAD). Our API returns the original currency and a timestamp of the last check.</li>
+                        <li><strong>Tier Filtering:</strong> We track <em>Free</em>, <em>Starter</em>, <em>Pro</em>, and
+                            <em>Enterprise</em> tiers. For tiers with "Contact Sales" pricing, we mark the price as
+                            <code>null</code> and provide a contact link.</li>
+                    </ul>
+                    <div class="p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+                        <p class="text-sm text-blue-300"><strong>Pro Tip:</strong> Use the <code>billing_period</code>
+                            field in the response to distinguish between monthly-billed and annually-billed plans.</p>
+                    </div>
+                </section>
+
                 <section id="errors" class="mb-16 scroll-mt-24">
                     <h2 class="text-2xl font-bold text-white mb-6">Error Codes</h2>
                     <div class="space-y-4">
