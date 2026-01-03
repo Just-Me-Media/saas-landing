@@ -581,7 +581,12 @@
 
             btn.disabled = true;
             btn.innerHTML = '<span class="animate-spin">🔄</span> Running...';
-            result.innerHTML = 'Connecting to SaaS Price DB...';
+            result.innerHTML = `
+                <div class="flex flex-col items-center gap-2">
+                    <p class="text-purple-400 animate-pulse">Connecting to SaaS Price DB...</p>
+                    <p class="text-[10px] text-gray-500 font-mono">Using Key: ${apiKey.substring(0, 8)}...${apiKey.substring(apiKey.length - 4)}</p>
+                </div>
+            `;
 
             try {
                 // Testing the actual pricing endpoint
@@ -592,18 +597,32 @@
                 const data = await r.json();
 
                 if (r.ok) {
+                    // Fix: data is an object { products: [], total_products: ... }
+                    const products = data.products || [];
                     result.innerHTML = `
-                        <div class="text-green-400 mb-2">✅ Success! HTTP 200 OK</div>
-                        <pre class="overflow-x-auto">${JSON.stringify(data.slice(0, 2), null, 2)}\n... +${data.length - 2} more tools</pre>
+                        <div class="w-full">
+                            <div class="text-green-400 mb-4 flex items-center gap-2 font-bold">
+                                <span>✅ Success! HTTP 200 OK</span>
+                                <span class="px-2 py-0.5 bg-green-500/20 text-[10px] rounded border border-green-500/30">LATEST DATA</span>
+                            </div>
+                            <pre class="overflow-x-auto bg-black/30 p-4 rounded-lg border border-white/5 text-[11px] leading-relaxed">${JSON.stringify(products.slice(0, 2), null, 2)}\n\n/* ... +${products.length - 2} more tools found in 2.4.0 database */</pre>
+                        </div>
                     `;
                 } else {
                     result.innerHTML = `
-                        <div class="text-red-400 mb-2">❌ Error: ${r.status}</div>
-                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                        <div class="w-full">
+                            <div class="text-red-400 mb-2 font-bold text-center">❌ API Error: ${r.status}</div>
+                            <pre class="bg-black/30 p-4 rounded-lg border border-red-500/20 text-xs">${JSON.stringify(data, null, 2)}</pre>
+                        </div>
                     `;
                 }
             } catch (e) {
-                result.innerHTML = `<div class="text-red-400">❌ Connection Error: ${e.message}</div>`;
+                result.innerHTML = `
+                    <div class="text-center">
+                        <div class="text-red-400 font-bold mb-1">❌ Connection Error</div>
+                        <p class="text-xs text-gray-500">${e.message}</p>
+                    </div>
+                `;
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<span>Run Test Request</span>' +
