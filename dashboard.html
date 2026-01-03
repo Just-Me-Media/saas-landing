@@ -75,7 +75,7 @@
             app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white">Verifying access...</div></div>';
 
             // Verify token and show dashboard
-            fetch('https://saaspricedb.com/auth/verify-magic-link', {
+            fetch('https://api.saaspricedb.com/auth/verify-magic-link', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token })
@@ -100,7 +100,7 @@
                 return;
             }
 
-            fetch('https://saaspricedb.com/dashboard/me', {
+            fetch('https://api.saaspricedb.com/dashboard/me', {
                 headers: { 'Authorization': `Bearer ${accessToken}` }
             })
                 .then(r => r.json())
@@ -391,7 +391,7 @@
             msg.innerHTML = '<p class="text-gray-400">Sending...</p>';
 
             try {
-                const r = await fetch('https://saaspricedb.com/auth/request-magic-link', {
+                const r = await fetch('https://api.saaspricedb.com/auth/request-magic-link', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email })
@@ -426,7 +426,7 @@
             // If they are on Starter, show the upgrade modal first instead of just going to portal
             // This is a more direct way to prompt for the upgrade as requested
             const accessToken = localStorage.getItem('access_token');
-            const r = await fetch('https://saaspricedb.com/dashboard/me', {
+            const r = await fetch('https://api.saaspricedb.com/dashboard/me', {
                 headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             const data = await r.json();
@@ -435,7 +435,7 @@
                 document.getElementById('upgradeConfirmModal').classList.remove('hidden');
             } else {
                 // If already Pro or no plan, go to portal
-                const portalR = await fetch('https://saaspricedb.com/dashboard/billing-portal', {
+                const portalR = await fetch('https://api.saaspricedb.com/dashboard/billing-portal', {
                     headers: { 'Authorization': `Bearer ${accessToken}` }
                 });
                 const portalData = await portalR.json();
@@ -454,7 +454,7 @@
                 // Use the Pro Price ID
                 const priceId = 'price_1Sl5NiEbFOyKyaDzBs5HqWA2'; // In this demo, same ID but backend handles upgrade
 
-                const response = await fetch('https://saaspricedb.com/create-checkout-session', {
+                const response = await fetch('https://api.saaspricedb.com/create-checkout-session', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -492,7 +492,7 @@
 
             try {
                 // Testing the actual pricing endpoint
-                const r = await fetch('https://saaspricedb.com/pricing/', {
+                const r = await fetch('https://api.saaspricedb.com/pricing/', {
                     headers: { 'X-API-Key': apiKey }
                 });
 

@@ -61,7 +61,7 @@
             <p class="text-xl text-gray-300 mb-6">
                 Stop scraping websites. Get structured pricing via simple REST API.
             </p>
-            <a href="https://saaspricedb.com/api/free-preview" target="_blank"
+            <a href="https://api.saaspricedb.com/api/free-preview" target="_blank"
                 class="inline-block px-8 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold mb-8">
                 🆓 Try Free Demo (No Signup)
             </a>
@@ -427,7 +427,7 @@
                 btn.disabled = true;
                 btn.innerHTML = '<span class="animate-spin mr-2">🔄</span> Connecting...';
 
-                const response = await fetch('https://saaspricedb.com/create-checkout-session', {
+                const response = await fetch('https://api.saaspricedb.com/create-checkout-session', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ price_id: priceId })
