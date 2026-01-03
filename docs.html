@@ -139,6 +139,73 @@
                     </div>
                 </section>
 
+                <section id="get-products" class="mb-16 scroll-mt-24">
+                    <h2 class="text-2xl font-bold text-white mb-4">GET /products/</h2>
+                    <p class="mb-6">List all available products with basic details. Supports filtering by category.</p>
+
+                    <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Parameters</h3>
+                    <ul class="list-disc list-inside space-y-2 mb-6 text-sm">
+                        <li><code class="text-purple-400">category</code> (optional): Filter products by category name
+                            (e.g., "CRM", "DevTools")</li>
+                    </ul>
+
+                    <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Example Request (cURL)
+                    </h3>
+                    <div
+                        class="bg-slate-800 rounded-xl p-6 border border-slate-700 mb-6 font-mono text-sm overflow-x-auto">
+                        curl -X GET "https://api.saaspricedb.com/products/?category=CRM" \<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;-H "X-API-Key: YOUR_API_KEY"
+                    </div>
+
+                    <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Example Response</h3>
+                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 font-mono text-sm overflow-x-auto">
+                        <pre class="text-xs text-blue-300">
+{
+  "products": [
+    {
+      "product_name": "Salesforce Sales Cloud",
+      "company": "Salesforce",
+      "category": "CRM",
+      "website": "https://www.salesforce.com"
+    }
+  ],
+  "total": 1,
+  "requests_remaining": 9994
+}
+</pre>
+                    </div>
+                </section>
+
+                <section id="get-categories" class="mb-16 scroll-mt-24">
+                    <h2 class="text-2xl font-bold text-white mb-4">GET /categories/</h2>
+                    <p class="mb-6">Retrieve a list of all available product categories.</p>
+
+                    <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Example Request (cURL)
+                    </h3>
+                    <div
+                        class="bg-slate-800 rounded-xl p-6 border border-slate-700 mb-6 font-mono text-sm overflow-x-auto">
+                        curl -X GET "https://api.saaspricedb.com/categories/" \<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;-H "X-API-Key: YOUR_API_KEY"
+                    </div>
+
+                    <h3 class="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Example Response</h3>
+                    <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 font-mono text-sm overflow-x-auto">
+                        <pre class="text-xs text-blue-300">
+{
+  "categories": [
+    "Accounting",
+    "CRM",
+    "Communication",
+    "Design",
+    "DevTools",
+    "Marketing"
+  ],
+  "total": 6
+}
+</pre>
+                    </div>
+                </section>
+
                 <section id="rate-limits" class="mb-16 scroll-mt-24">
                     <h2 class="text-2xl font-bold text-white mb-6">Rate Limits</h2>
                     <p class="mb-4">Requests are limited based on your subscription tier:</p>
