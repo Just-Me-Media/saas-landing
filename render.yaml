@@ -4,3 +4,19 @@ services:
     env: static
     buildCommand: echo "Static site, no build needed"
     staticPublishPath: .
+    routes:
+      - type: redirect
+        source: /api/*
+        destination: https://api.saaspricedb.com/api/*
+      - type: redirect
+        source: /pricing/*
+        destination: https://api.saaspricedb.com/pricing/*
+      - type: redirect
+        source: /auth/*
+        destination: https://api.saaspricedb.com/auth/*
+      - type: redirect
+        source: /dashboard/*
+        destination: https://api.saaspricedb.com/dashboard/*
+      - type: redirect
+        source: /create-checkout-session
+        destination: https://api.saaspricedb.com/create-checkout-session
