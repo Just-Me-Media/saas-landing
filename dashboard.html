@@ -315,7 +315,137 @@
             `;
         }
 
-        // ... (renderDashboard function skipped) ...
+        function renderDashboard(data) {
+            const percentage = Math.min(100, (data.monthly_requests / data.max_requests) * 100);
+            const isPro = data.plan_name === 'pro' || data.plan_name === 'pro_plus';
+            const isJudge = data.email === 'judges@dev.to';
+
+            app.innerHTML = `
+                <div class="max-w-6xl mx-auto p-6">
+                    <!-- Header -->
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="flex items-center gap-3">
+                            <h1 class="text-3xl font-bold text-white">Dashboard</h1>
+                            ${isJudge ? '<span class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs font-bold rounded-full border border-purple-500/30">JUDGE ACCESS</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-gray-400 text-sm hidden sm:block">${data.email}</span>
+                            <button onclick="logout()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold rounded-lg transition-all">
+                                Sign Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Layout Grid -->
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        
+                        <!-- Main Column -->
+                        <div class="lg:col-span-2 space-y-6">
+                            
+                            <!-- API Key Section -->
+                            <div class="glass p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                                    <span>🔑</span> Your API Key
+                                </h2>
+                                <div class="bg-black/40 p-4 rounded-xl border border-white/10 flex items-center gap-3">
+                                    <code class="text-purple-300 font-mono text-lg truncate flex-1" id="apiKeyDisplay">
+                                        sk_live_${'•'.repeat(24)}
+                                    </code>
+                                    <button onclick="copyKey('${data.api_key}')" class="px-3 py-2 bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 rounded-lg text-sm font-bold transition-all">
+                                        Copy
+                                    </button>
+                                </div>
+                                <div class="mt-4 flex gap-3 text-sm">
+                                    <button id="testBtn" onclick="testApi('${data.api_key}')" class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold transition-all">
+                                        <span>Run Test Request</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                    </button>
+                                    ${isJudge ? `
+                                    <button onclick="openJudgesModal()" class="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold transition-all shadow-lg shadow-purple-900/40">
+                                        <span>⚖️ Open Judge's Guide</span>
+                                    </button>
+                                    ` : ''}
+                                </div>
+                                <div id="testResult" class="mt-4"></div>
+                                <!-- Hidden data for modal to grab -->
+                                <span id="apiKeyData" class="hidden">{"key": "${data.api_key}"}</span>
+                            </div>
+
+                            <!-- Integration Tools -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <!-- SlackBot -->
+                                <div class="glass p-6 rounded-2xl border border-white/5">
+                                    <div class="h-10 w-10 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 text-2xl">🤖</div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Slack Alert Bot</h3>
+                                    <p class="text-gray-400 text-sm mb-4 min-h-[40px]">Get real-time price change notifications in your workspace.</p>
+                                    <div id="slackStatus">
+                                        <button id="slackBtn" onclick="requestSlack()" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-sm transition-all border border-white/5">
+                                            Add to Slack
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- SSO -->
+                                <div class="glass p-6 rounded-2xl border border-white/5">
+                                    <div class="h-10 w-10 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 text-2xl">🔐</div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Enterprise SSO</h3>
+                                    <p class="text-gray-400 text-sm mb-4 min-h-[40px]">SAML 2.0 / OIDC identity management for your organization.</p>
+                                    <div id="ssoStatus">
+                                        <button id="ssoBtn" onclick="configureSSO()" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-sm transition-all border border-white/5">
+                                            Configure SAML
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar -->
+                        <div class="space-y-6">
+                            
+                            <!-- Usage Card -->
+                            <div class="glass p-6 rounded-2xl border border-white/5">
+                                <h3 class="text-gray-400 text-sm uppercase font-bold tracking-widest mb-4">Monthly Usage</h3>
+                                <div class="flex items-end gap-2 mb-2">
+                                    <span class="text-3xl font-bold text-white">${data.monthly_requests.toLocaleString()}</span>
+                                    <span class="text-gray-500 text-sm mb-1">/ ${data.max_requests.toLocaleString()} reqs</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-1000" style="width: ${percentage}%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2 text-right">${(data.max_requests - data.monthly_requests).toLocaleString()} remaining</p>
+                            </div>
+
+                            <!-- Plan Card -->
+                            <div class="glass p-6 rounded-2xl border border-white/5 ${isPro ? 'bg-purple-900/20 border-purple-500/30' : ''}">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="text-gray-400 text-sm uppercase font-bold tracking-widest">Current Plan</h3>
+                                        <p class="text-2xl font-bold text-white capitalize mt-1">${data.plan_name.replace('_', ' ')}</p>
+                                    </div>
+                                    ${isPro ? '<span class="text-2xl">🌟</span>' : ''}
+                                </div>
+                                
+                                <button onclick="openBilling()" class="w-full py-3 bg-white text-black hover:bg-gray-200 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+                                    <span>${isJudge ? 'Manage Subscription' : 'Manage Billing'}</span>
+                                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </button>
+                                ${!isPro && !isJudge ? `
+                                    <p class="text-xs text-center text-gray-400 mt-3">
+                                        Upgrade to Pro for <span class="text-white">10x limits</span>
+                                    </p>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Auto-open judges modal
+            if (isJudge) {
+                setTimeout(openJudgesModal, 500);
+            }
+        }
 
         window.requestMagicLink = async function () {
             const email = document.getElementById('email').value;
