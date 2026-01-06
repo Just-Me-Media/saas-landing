@@ -13,12 +13,15 @@
 
     <!-- Upgrade Confirmation Modal -->
     <div id="upgradeConfirmModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <!-- ... existing content ... -->
         <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-md" onclick="closeUpgradeModal()"></div>
         <div
             class="glass max-w-md w-full rounded-2xl p-8 relative shadow-[0_0_50px_rgba(168,85,247,0.3)] transform transition-all border-2 border-purple-500/50">
+            <!-- ... existing content ... -->
             <div class="text-4xl mb-4">🚀</div>
             <h3 class="text-2xl font-bold text-white mb-2">Confirm Plan Upgrade</h3>
             <div class="space-y-4 mb-8">
+                <!-- ... content ... -->
                 <div class="p-4 bg-purple-500/10 rounded-xl border border-purple-500/20">
                     <p class="text-purple-300 text-sm font-bold flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -30,6 +33,7 @@
                     <p class="text-gray-400 text-xs mt-1">This will upgrade your current Starter subscription to Pro
                         Plus. Your API key will remain the same, but your limits will increase immediately.</p>
                 </div>
+                <!-- ... -->
                 <div class="p-4 bg-slate-900/50 rounded-xl border border-purple-500/20">
                     <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-1">New Plan</p>
                     <p class="text-white text-xl font-bold">Pro Plus</p>
@@ -54,6 +58,27 @@
                 <button onclick="closeUpgradeModal()"
                     class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-gray-400 rounded-xl font-bold transition-all">
                     Not Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal (Generic) -->
+    <div id="customModal" class="fixed inset-0 z-[130] hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div
+            class="glass max-w-lg w-full rounded-2xl p-8 relative shadow-[0_0_50px_rgba(0,0,0,0.5)] transform transition-all">
+            <div id="modalIcon" class="mb-4 text-4xl"></div>
+            <h3 id="modalTitle" class="text-2xl font-bold text-white mb-2"></h3>
+            <div id="modalBody" class="text-gray-300 mb-6 max-h-[40vh] overflow-y-auto"></div>
+            <div class="flex gap-3">
+                <button onclick="closeModal()"
+                    class="flex-1 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold transition-all">
+                    Dismiss
+                </button>
+                <button id="modalCopyBtn"
+                    class="hidden px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold transition-all flex items-center gap-2">
+                    Copy
                 </button>
             </div>
         </div>
@@ -188,12 +213,24 @@
             document.getElementById('upgradeConfirmModal').classList.add('hidden');
         }
 
+        function showModal(title, message, type = 'error') {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>'); // Basic bold support
+            document.getElementById('modalIcon').innerText = type === 'error' ? '❌' : '✅';
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
         // Check for magic link token
         const params = new URLSearchParams(window.location.search);
         const token = params.get('token');
 
         if (token) {
-            app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white">Verifying access...</div></div>';
+            app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white text-xl animate-pulse">Verifying access...</div></div>';
 
             // Verify token and show dashboard
             fetch('https://api.saaspricedb.com/auth/verify-magic-link', {
@@ -206,7 +243,24 @@
                     if (data.access_token) {
                         localStorage.setItem('access_token', data.access_token);
                         window.location.href = '/dashboard.html';
+                    } else {
+                        // Handle verification error
+                        throw new Error(data.detail || 'Invalid token');
                     }
+                })
+                .catch(err => {
+                    app.innerHTML = `
+                        <div class="flex items-center justify-center min-h-screen p-4">
+                            <div class="max-w-md w-full bg-slate-800/80 border border-red-500/50 rounded-2xl p-8 text-center">
+                                <div class="text-4xl mb-4">⚠️</div>
+                                <h1 class="text-2xl font-bold text-white mb-2">Login Failed</h1>
+                                <p class="text-gray-400 mb-6">${err.message || 'Unable to verify login link. It may have expired.'}</p>
+                                <a href="/dashboard.html" class="inline-block w-full py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold transition-all">
+                                    Return to Login
+                                </a>
+                            </div>
+                        </div>
+                    `;
                 });
         } else {
             // Show login or dashboard
