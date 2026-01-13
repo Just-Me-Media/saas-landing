@@ -16,7 +16,7 @@
     </style>
 </head>
 
-<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-gray-300">
     <!-- Navigation -->
     <nav class="border-b border-purple-500/20 backdrop-blur-sm bg-slate-900/50 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,8 +25,8 @@
                     <span class="text-2xl font-bold text-white">💰 SaaS Price DB</span>
                 </a>
                 <div class="flex space-x-6 items-center">
-                    <a href="#pricing" class="text-gray-300 hover:text-purple-400 transition-colors">Pricing</a>
-                    <a href="/docs.html" target="_blank" class="text-gray-300 hover:text-purple-400 transition-colors">Docs</a>
+                    <a href="#pricing" class="hover:text-purple-400 transition-colors">Pricing</a>
+                    <a href="/docs.html" target="_blank" class="hover:text-purple-400 transition-colors">Docs</a>
                     <a href="/dashboard.html" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors">Login</a>
                 </div>
             </div>
@@ -59,7 +59,7 @@
                     <span class="text-gray-400">/ mo</span>
                 </div>
                 <p class="text-gray-400 mb-6">Perfect for developers and hobby projects.</p>
-                <ul class="space-y-3 mb-8">
+                <ul class="space-y-3 mb-8 text-gray-300">
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>10,000 API requests/month</li>
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>185+ SaaS tools covered</li>
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>Email support</li>
@@ -76,7 +76,7 @@
                     <span class="text-gray-300">/ mo</span>
                 </div>
                 <p class="text-gray-300 mb-6">For production apps that need real-time alerts.</p>
-                <ul class="space-y-4 mb-8">
+                <ul class="space-y-4 mb-8 text-gray-300">
                     <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">✓</span>100,000 requests/month</li>
                     <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">📈</span>Historical Price Auditing</li>
                     <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">🎣</span>Webhook Notifications</li>
@@ -117,9 +117,9 @@
 
     <script>
         function checkout(priceId) {
-            // Logic to handle checkout
-            console.log('Checking out with price ID:', priceId);
-             window.location.href = 'https://api.saaspricedb.com/create-checkout-session'; // Simplified for example
+            // In a real app, you would pass the specific price ID
+            // For this demo, we can just initiate the checkout for a given plan.
+            window.location.href = `https://api.saaspricedb.com/create-checkout-session?price_id=${priceId}`;
         }
     </script>
 </body>
