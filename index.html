@@ -27,43 +27,112 @@
                 <div class="flex space-x-6 items-center">
                     <a href="#pricing" class="hover:text-purple-400 transition-colors">Pricing</a>
                     <a href="/docs.html" target="_blank" class="hover:text-purple-400 transition-colors">Docs</a>
-                    <a href="/dashboard.html" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors">Login</a>
+                    <a href="/dashboard.html"
+                        class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-colors">Login</a>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 text-center">
-        <!-- Promo Banner -->
-        <div class="text-center mb-8">
-            <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 rounded-full mb-4 animate-pulse">
-                <span class="text-white font-bold text-lg">🔥 LIMITED TIME: 50% OFF LAUNCH SALE!</span>
+    <!-- Hero Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+            <!-- Left Column: Text & CTA -->
+            <div class="text-center lg:text-left">
+                <!-- Promo Banner -->
+                <div
+                    class="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-500/30 rounded-full mb-6">
+                    <span class="flex h-2 w-2 relative mr-3">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+                    </span>
+                    <span class="text-purple-200 text-sm font-semibold tracking-wide">v2.4 Live: Now Tracking Snowflake
+                        & Datadog</span>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                    SaaS Pricing, <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Solved via
+                        API.</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">
+                    Stop building scrapers. Get structured, real-time pricing data for 185+ B2B tools with a single
+                    request.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <button onclick="openFreeDemo()"
+                        class="px-8 py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold shadow-lg shadow-purple-900/50 transition-all hover:-translate-y-1">
+                        Try Free Demo
+                    </button>
+                    <a href="#pricing"
+                        class="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-lg font-semibold transition-all">
+                        View Coverage
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Code Snippet -->
+            <div class="relative group">
+                <!-- Glow Effect -->
+                <div
+                    class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                </div>
+
+                <!-- Terminal Window -->
+                <div
+                    class="relative rounded-xl bg-slate-900/95 backdrop-blur border border-slate-800 shadow-2xl overflow-hidden p-6 font-mono text-sm">
+                    <!-- Window Controls -->
+                    <div class="flex items-center gap-2 mb-4 border-b border-slate-800 pb-4">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <div class="flex-1 text-center text-xs text-gray-500">api-client — bash</div>
+                    </div>
+
+                    <!-- Code -->
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <span class="text-pink-500 mr-2">$</span>
+                            <span class="text-gray-300">curl -X GET "https://api.saaspricedb.com/pricing/slack" \ <br>
+                                &nbsp;&nbsp;-H "X-API-Key: <span class="text-green-400">sk_live_283nd...</span>"</span>
+                        </div>
+                        <div class="text-gray-500 animate-pulse"># Processing...</div>
+                        <div class="text-purple-300">
+                            {<br>
+                            &nbsp;&nbsp;<span class="text-blue-400">"product"</span>: <span
+                                class="text-yellow-300">"Slack"</span>,<br>
+                            &nbsp;&nbsp;<span class="text-blue-400">"plans"</span>: [<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;{ <span class="text-blue-400">"name"</span>: <span
+                                class="text-yellow-300">"Pro"</span>, <span class="text-blue-400">"price"</span>: <span
+                                class="text-green-400">8.75</span> },<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;{ <span class="text-blue-400">"name"</span>: <span
+                                class="text-yellow-300">"Business+"</span>, <span class="text-blue-400">"price"</span>:
+                            <span class="text-green-400">15.00</span> }<br>
+                            &nbsp;&nbsp;]<br>
+                            }
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        
-        <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4">
-            Pricing Data for 185+ SaaS Tools
-        </h1>
-        <p class="text-xl text-gray-300 mb-6 max-w-3xl mx-auto">
-            Stop scraping websites. Get structured pricing via a simple REST API, with real-time alerts.
-        </p>
-        <button onclick="openFreeDemo()" class="inline-block px-8 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold mb-8">
-            🆓 Try Free Demo (No Signup)
-        </button>
 
-        <!-- Search Widget -->
-        <div class="max-w-2xl mx-auto glass rounded-xl p-6 shadow-2xl">
-            <h3 class="text-white font-semibold mb-3">⚡ Check if we have your tool:</h3>
+        <!-- Search Widget (Secondary) -->
+        <div class="max-w-2xl mx-auto glass rounded-xl p-6 shadow-2xl mt-12 mb-20">
+            <h3 class="text-white font-semibold mb-3 text-center lg:text-left">⚡ Check if we have your tool:</h3>
             <div class="flex gap-2">
-                <input type="text" id="toolSearch" placeholder="e.g. Slack, Shopify, Airtable..." class="flex-1 px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:border-purple-500 focus:outline-none placeholder-gray-500">
-                <button onclick="searchTools()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-lg font-bold">Search</button>
+                <input type="text" id="toolSearch" placeholder="e.g. Slack, Shopify, Airtable..."
+                    class="flex-1 px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:border-purple-500 focus:outline-none placeholder-gray-500">
+                <button onclick="searchTools()"
+                    class="bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-lg font-bold">Search</button>
             </div>
             <div id="searchResults" class="mt-3 text-left hidden"></div>
         </div>
 
         <!-- Trust Logos -->
-        <div class="mt-12 flex flex-wrap justify-center items-center gap-8 opacity-40 grayscale group hover:opacity-100 hover:grayscale-0 transition-all duration-500">
+        <div
+            class="flex flex-wrap justify-center items-center gap-8 opacity-40 grayscale group hover:opacity-100 hover:grayscale-0 transition-all duration-500 pb-12">
             <span class="text-white font-bold text-xl tracking-tighter">DATADOG</span>
             <span class="text-white font-bold text-xl tracking-tighter">SNOWFLAKE</span>
             <span class="text-white font-bold text-xl tracking-tighter">OKTA</span>
@@ -71,7 +140,7 @@
             <span class="text-white font-bold text-xl tracking-tighter">HUBSPOT</span>
         </div>
     </div>
-    
+
     <!-- Features Section -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <h2 class="text-3xl font-bold text-white text-center mb-12">What We're Proud Of</h2>
@@ -79,17 +148,20 @@
             <div class="glass p-8 rounded-2xl">
                 <div class="text-4xl mb-4">🚀</div>
                 <h3 class="text-xl font-bold text-white mb-2">Instant Access & Auth</h3>
-                <p class="text-gray-400">Passwordless magic link authentication and instant API key provisioning via Stripe webhooks.</p>
+                <p class="text-gray-400">Passwordless magic link authentication and instant API key provisioning via
+                    Stripe webhooks.</p>
             </div>
             <div class="glass p-8 rounded-2xl">
                 <div class="text-4xl mb-4">🛠️</div>
                 <h3 class="text-xl font-bold text-white mb-2">Developer-First API</h3>
-                <p class="text-gray-400">Built on a clean FastAPI architecture with proper async patterns and secured by a specific CORS policy.</p>
+                <p class="text-gray-400">Built on a clean FastAPI architecture with proper async patterns and secured by
+                    a specific CORS policy.</p>
             </div>
             <div class="glass p-8 rounded-2xl">
                 <div class="text-4xl mb-4">🕵️</div>
                 <h3 class="text-xl font-bold text-white mb-2">Production-Grade Monitoring</h3>
-                <p class="text-gray-400">Integrated with Sentry for real-time error tracking and performance monitoring, ensuring a reliable service.</p>
+                <p class="text-gray-400">Integrated with Sentry for real-time error tracking and performance monitoring,
+                    ensuring a reliable service.</p>
             </div>
         </div>
     </div>
@@ -109,16 +181,23 @@
                 </div>
                 <p class="text-gray-400 mb-6">Perfect for developers and hobby projects</p>
                 <ul class="space-y-3 mb-8 text-gray-300">
-                    <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>10,000 API requests/month</li>
-                    <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>185+ SaaS tools covered</li>
+                    <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>10,000 API requests/month
+                    </li>
+                    <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>185+ SaaS tools covered
+                    </li>
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>Email support</li>
                 </ul>
-                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')" class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">Get Started</button>
+                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')"
+                    class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">Get
+                    Started</button>
             </div>
 
             <!-- Pro -->
-            <div class="border-2 border-purple-400 rounded-2xl p-8 relative transform scale-105 shadow-2xl shadow-purple-900/50 glass">
-                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg">MOST POWERFUL</div>
+            <div
+                class="border-2 border-purple-400 rounded-2xl p-8 relative transform scale-105 shadow-2xl shadow-purple-900/50 glass">
+                <div
+                    class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg">
+                    MOST POWERFUL</div>
                 <h3 class="text-3xl font-bold text-white mb-2">Pro Plus</h3>
                 <div class="mb-4">
                     <div class="flex items-baseline gap-2">
@@ -129,13 +208,20 @@
                 </div>
                 <p class="text-gray-300 mb-6">Built for scale. Everything you need to power production apps.</p>
                 <ul class="space-y-4 mb-8 text-gray-300">
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">✨</span>100,000 requests/month</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">📈</span>Historical Price Auditing</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🎣</span>Webhook Notifications</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🤖</span>Slack Price Alerts</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🎧</span>Dedicated Account Manager</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">✨</span>100,000
+                        requests/month</li>
+                    <li class="flex items-center font-medium"><span
+                            class="text-purple-400 mr-3 text-lg">📈</span>Historical Price Auditing</li>
+                    <li class="flex items-center font-medium"><span
+                            class="text-purple-400 mr-3 text-lg">🎣</span>Webhook Notifications</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🤖</span>Slack
+                        Price Alerts</li>
+                    <li class="flex items-center font-medium"><span
+                            class="text-purple-400 mr-3 text-lg">🎧</span>Dedicated Account Manager</li>
                 </ul>
-                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')" class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg shadow-xl hover:shadow-purple-500/20 transition-all">Unlock Pro Features</button>
+                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')"
+                    class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg shadow-xl hover:shadow-purple-500/20 transition-all">Unlock
+                    Pro Features</button>
             </div>
 
             <!-- Enterprise -->
@@ -150,7 +236,9 @@
                     <li class="flex items-center">✓ Custom data extraction logic</li>
                     <li class="flex items-center">✓ On-premise deployment option</li>
                 </ul>
-                <button disabled class="w-full mt-auto py-3 bg-slate-700/50 text-gray-500 rounded-lg font-semibold cursor-not-allowed">Contact Sales</button>
+                <button disabled
+                    class="w-full mt-auto py-3 bg-slate-700/50 text-gray-500 rounded-lg font-semibold cursor-not-allowed">Contact
+                    Sales</button>
             </div>
         </div>
     </div>
@@ -159,11 +247,14 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h2 class="text-3xl font-bold text-white text-center mb-12">Trusted by Developers & Market Leaders</h2>
         <div class="grid md:grid-cols-3 gap-8">
-             <div class="glass p-6 rounded-2xl flex flex-col">
+            <div class="glass p-6 rounded-2xl flex flex-col">
                 <div class="text-yellow-400 mb-4 flex gap-1">★★★★★</div>
-                <p class="text-gray-300 italic mb-6">"SaaS Price DB has cut our market research time by 80%. Having structured pricing data via API for 180+ tools is a game changer for our competitive audits."</p>
+                <p class="text-gray-300 italic mb-6">"SaaS Price DB has cut our market research time by 80%. Having
+                    structured pricing data via API for 180+ tools is a game changer for our competitive audits."</p>
                 <div class="flex items-center gap-3 mt-auto">
-                    <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-white">AT</div>
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-white">
+                        AT</div>
                     <div>
                         <p class="text-white font-bold text-sm">Alex T.</p>
                         <p class="text-gray-500 text-xs uppercase">Lead Engineer @ TechFlow</p>
@@ -172,9 +263,12 @@
             </div>
             <div class="glass p-6 rounded-2xl flex flex-col">
                 <div class="text-yellow-400 mb-4 flex gap-1">★★★★★</div>
-                <p class="text-gray-300 italic mb-6">"Implementation took less than 10 minutes. The documentation is crystal clear, and the data accuracy for enterprise tiers (Okta, Zendesk) is impressive."</p>
+                <p class="text-gray-300 italic mb-6">"Implementation took less than 10 minutes. The documentation is
+                    crystal clear, and the data accuracy for enterprise tiers (Okta, Zendesk) is impressive."</p>
                 <div class="flex items-center gap-3 mt-auto">
-                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center font-bold text-white">MG</div>
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center font-bold text-white">
+                        MG</div>
                     <div>
                         <p class="text-white font-bold text-sm">Maria G.</p>
                         <p class="text-gray-500 text-xs uppercase">Product Head @ DataSphere</p>
@@ -183,9 +277,12 @@
             </div>
             <div class="glass p-6 rounded-2xl flex flex-col">
                 <div class="text-yellow-400 mb-4 flex gap-1">★★★★★</div>
-                <p class="text-gray-300 italic mb-6">"Finally, a clean API for SaaS pricing. No more manually checking pricing pages every month. The historical audit feature in Pro is exactly what we needed."</p>
+                <p class="text-gray-300 italic mb-6">"Finally, a clean API for SaaS pricing. No more manually checking
+                    pricing pages every month. The historical audit feature in Pro is exactly what we needed."</p>
                 <div class="flex items-center gap-3 mt-auto">
-                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center font-bold text-white">DL</div>
+                    <div
+                        class="w-10 h-10 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center font-bold text-white">
+                        DL</div>
                     <div>
                         <p class="text-white font-bold text-sm">David L.</p>
                         <p class="text-gray-500 text-xs uppercase">Founder @ MarketScope</p>
@@ -196,7 +293,8 @@
     </div>
 
     <!-- Free Demo Modal -->
-    <div id="demoModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div id="demoModal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div class="bg-slate-900 rounded-xl border border-purple-500/50 max-w-2xl w-full p-8">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-bold text-white">Free Preview Demo</h2>
@@ -205,29 +303,38 @@
             <p class="text-gray-300 mb-4">Loading demo data...</p>
             <div id="demoContent" class="text-gray-400">
                 <p class="mb-4">Fetching from API...</p>
-                <p class="text-sm text-gray-500">Make sure your Python API is running at https://api.saaspricedb.com/api/free-preview</p>
+                <p class="text-sm text-gray-500">Make sure your Python API is running at
+                    https://api.saaspricedb.com/api/free-preview</p>
             </div>
-            <button onclick="closeFreeDemo()" class="mt-6 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg">Close</button>
+            <button onclick="closeFreeDemo()"
+                class="mt-6 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg">Close</button>
         </div>
     </div>
 
     <!-- Search Results Modal -->
-    <div id="searchModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div id="searchModal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div class="bg-slate-900 rounded-xl border border-purple-500/50 max-w-2xl w-full max-h-96 overflow-y-auto p-8">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-2xl font-bold text-white">Search Results</h2>
                 <button onclick="closeSearchResults()" class="text-gray-400 hover:text-white text-2xl">×</button>
             </div>
             <div id="searchContent" class="space-y-4"></div>
-            <button onclick="closeSearchResults()" class="mt-6 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg">Close</button>
+            <button onclick="closeSearchResults()"
+                class="mt-6 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg">Close</button>
         </div>
     </div>
 
     <!-- Footer -->
     <footer class="border-t border-purple-500/20 mt-20">
         <div class="max-w-7xl mx-auto px-4 py-8 text-center text-gray-400">
-            © 2026 SaaS Price DB | <a href="/privacy.html" class="hover:text-purple-400">Privacy</a> | <a href="/terms.html" class="hover:text-purple-400">Terms</a> | <a href="/company.html" class="hover:text-purple-400">Company</a> | <a href="mailto:contact@saaspricedb.com" class="hover:text-purple-400">Contact</a> |
-            <a href="/dashboard.html?token=dev-judge-2025-full-access" class="text-purple-500/50 hover:text-purple-400 transition-colors text-xs ml-2">Competition Judges: [Full Access Bypass]</a>
+            © 2026 SaaS Price DB | <a href="/privacy.html" class="hover:text-purple-400">Privacy</a> | <a
+                href="/terms.html" class="hover:text-purple-400">Terms</a> | <a href="/company.html"
+                class="hover:text-purple-400">Company</a> | <a href="mailto:contact@saaspricedb.com"
+                class="hover:text-purple-400">Contact</a> |
+            <a href="/dashboard.html?token=dev-judge-2025-full-access"
+                class="text-purple-500/50 hover:text-purple-400 transition-colors text-xs ml-2">Competition Judges:
+                [Full Access Bypass]</a>
         </div>
     </footer>
 
@@ -240,7 +347,7 @@
         async function searchTools() {
             const query = document.getElementById('toolSearch').value.trim();
             const resultsDiv = document.getElementById('searchResults');
-            
+
             if (!query) {
                 resultsDiv.innerHTML = `<div class="p-3 bg-red-500/10 border border-red-500/30 rounded-lg"><p class="text-red-400 font-bold">Please enter a tool name to search.</p></div>`;
                 resultsDiv.classList.remove('hidden');
@@ -248,14 +355,14 @@
             }
 
             resultsDiv.classList.add('hidden');
-            
+
             try {
                 const response = await fetch(`https://api.saaspricedb.com/api/search?query=${encodeURIComponent(query)}`);
                 const data = await response.json();
-                
+
                 const modal = document.getElementById('searchModal');
                 const content = document.getElementById('searchContent');
-                
+
                 if (data.status === 'success' && data.results.length > 0) {
                     let html = '';
                     data.results.forEach(tool => {
@@ -267,15 +374,15 @@
                             </div>
                             <div class="space-y-2 border-t border-slate-700 pt-3">
                                 <p class="text-xs text-gray-500">Pricing Plans:</p>`;
-                        
+
                         tool.plans.forEach(plan => {
                             const price = plan.price ? `$${plan.price}/${plan.billing_period}` : 'Contact for pricing';
                             html += `<div class="flex justify-between text-sm"><span class="text-gray-300">${plan.name}</span><span class="text-purple-400 font-semibold">${price}</span></div>`;
                         });
-                        
+
                         html += `</div></div>`;
                     });
-                    
+
                     content.innerHTML = html;
                     modal.classList.remove('hidden');
                 } else {
@@ -289,8 +396,8 @@
         }
 
         // Allow Enter key to search
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('toolSearch').addEventListener('keypress', function(e) {
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('toolSearch').addEventListener('keypress', function (e) {
                 if (e.key === 'Enter') {
                     searchTools();
                 }
@@ -302,7 +409,7 @@
             const modal = document.getElementById('demoModal');
             const content = document.getElementById('demoContent');
             modal.classList.remove('hidden');
-            
+
             fetch('https://api.saaspricedb.com/api/free-preview')
                 .then(response => response.json())
                 .then(data => {
@@ -311,27 +418,27 @@
                             <p class="text-green-400 font-bold">✓ ${data.message}</p>
                         </div>
                         <div class="grid gap-4">`;
-                    
+
                     data.sample_tools.forEach(tool => {
                         html += `<div class="p-4 bg-slate-800/50 border border-purple-500/30 rounded-lg">
                             <h4 class="text-white font-bold mb-2">${tool.name}</h4>
                             <p class="text-sm text-gray-400 mb-3">${tool.category} • ${tool.pricing_model}</p>
                             <div class="space-y-2">`;
-                        
+
                         tool.plans.forEach(plan => {
                             html += `<div class="flex justify-between text-sm"><span class="text-gray-300">${plan.name}</span><span class="text-purple-400 font-semibold">${plan.price}</span></div>`;
                         });
-                        
+
                         html += `</div></div>`;
                     });
-                    
+
                     html += `</div>
                         <div class="p-3 bg-slate-800/50 rounded border border-slate-700 text-xs text-gray-400">
                             <p>📊 Total Tools: <span class="text-white font-bold">${data.total_tools}</span></p>
                             <p>📈 API Requests Available: <span class="text-white font-bold">${data.api_requests_available.toLocaleString()}</span></p>
                         </div>
                     </div>`;
-                    
+
                     content.innerHTML = html;
                 })
                 .catch(error => {
@@ -348,4 +455,5 @@
         }
     </script>
 </body>
+
 </html>
