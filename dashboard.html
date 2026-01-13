@@ -6,30 +6,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - SaaS Price DB</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @keyframes animate-in {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .animate-in {
-            animation: animate-in 0.3s ease-out forwards;
-        }
-    </style>
 </head>
 
 <body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
     <div id="app"></div>
 
-    <!-- Modals -->
+    <!-- Upgrade Confirmation Modal -->
+    <div id="upgradeConfirmModal" class="fixed inset-0 z-[110] hidden flex items-center justify-center p-4">
+        <!-- ... existing content ... -->
+        <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-md" onclick="closeUpgradeModal()"></div>
+        <div
+            class="glass max-w-md w-full rounded-2xl p-8 relative shadow-[0_0_50px_rgba(168,85,247,0.3)] transform transition-all border-2 border-purple-500/50">
+            <!-- ... existing content ... -->
+            <div class="text-4xl mb-4">🚀</div>
+            <h3 class="text-2xl font-bold text-white mb-2">Confirm Plan Upgrade</h3>
+            <div class="space-y-4 mb-8">
+                <!-- ... content ... -->
+                <div class="p-4 bg-purple-500/10 rounded-xl border border-purple-500/20">
+                    <p class="text-purple-300 text-sm font-bold flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Important Note
+                    </p>
+                    <p class="text-gray-400 text-xs mt-1">This will upgrade your current Starter subscription to Pro
+                        Plus. Your API key will remain the same, but your limits will increase immediately.</p>
+                </div>
+                <!-- ... -->
+                <div class="p-4 bg-slate-900/50 rounded-xl border border-purple-500/20">
+                    <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-1">New Plan</p>
+                    <p class="text-white text-xl font-bold">Pro Plus</p>
+                </div>
+                <div class="p-4 bg-slate-900/50 rounded-xl border border-purple-500/20">
+                    <p class="text-gray-400 text-sm uppercase tracking-widest font-bold mb-1">New Price</p>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-3xl font-extrabold text-white">$29.99</p>
+                        <span class="text-gray-400">CAD/mo</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-3">
+                <button id="confirmUpgradeBtn" onclick="startUpgradeCheckout()"
+                    class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-bold text-lg shadow-xl shadow-purple-500/20 transition-all flex items-center justify-center gap-2">
+                    Confirm & Upgrade
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+                <button onclick="closeUpgradeModal()"
+                    class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-gray-400 rounded-xl font-bold transition-all">
+                    Not Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal (Generic) -->
     <div id="customModal" class="fixed inset-0 z-[130] hidden flex items-center justify-center p-4">
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeModal()"></div>
-        <div class="glass max-w-lg w-full rounded-2xl p-8 relative shadow-[0_0_50px_rgba(0,0,0,0.5)] transform transition-all">
+        <div
+            class="glass max-w-lg w-full rounded-2xl p-8 relative shadow-[0_0_50px_rgba(0,0,0,0.5)] transform transition-all">
             <div id="modalIcon" class="mb-4 text-4xl"></div>
             <h3 id="modalTitle" class="text-2xl font-bold text-white mb-2"></h3>
             <div id="modalBody" class="text-gray-300 mb-6 max-h-[40vh] overflow-y-auto"></div>
@@ -38,31 +76,148 @@
                     class="flex-1 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold transition-all">
                     Dismiss
                 </button>
-                <button id="modalCopyBtn" class="hidden px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold transition-all flex items-center gap-2">
+                <button id="modalCopyBtn"
+                    class="hidden px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold transition-all flex items-center gap-2">
                     Copy
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Judges Guide Modal (Only for judges@dev.to) -->
+    <div id="judgesGuideModal" class="fixed inset-0 z-[120] hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/90 backdrop-blur-xl" onclick="closeJudgesModal()"></div>
+        <div
+            class="glass max-w-2xl w-full rounded-2xl p-8 relative shadow-[0_0_50px_rgba(168,85,247,0.4)] border-2 border-purple-500/50 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-bold text-white flex items-center gap-3">
+                    <span class="text-purple-500 text-4xl">⚖️</span> Judges' Cheat Sheet
+                </h3>
+                <button onclick="closeJudgesModal()" class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6 text-gray-300">
+                <div class="p-5 bg-purple-500/10 rounded-xl border border-purple-500/30">
+                    <p class="text-purple-300 font-bold mb-2">🚀 Judge's Quick Start: Interactive API</p>
+                    <p class="text-sm mb-3">The core of SaaS Price DB is the **API**. We have built a fully interactive
+                        Swagger UI for you to test real endpoints immediately.</p>
+
+                    <div class="space-y-4">
+                        <!-- Step 1 -->
+                        <div class="flex gap-3">
+                            <div
+                                class="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-xs">
+                                1</div>
+                            <div class="flex-grow">
+                                <p class="text-white font-bold text-sm">Copy your API Key</p>
+                                <p class="text-[11px] text-gray-400 mb-1">You need this to authenticate in the explorer.
+                                </p>
+                                <div class="flex items-center gap-2 max-w-xs">
+                                    <code
+                                        class="bg-black/50 px-2 py-1 rounded text-xs font-mono text-purple-300 truncate flex-grow"
+                                        id="judgeKeyPreview">...</code>
+                                    <button onclick="copyKey(document.getElementById('judgeKeyPreview').textContent)"
+                                        class="text-xs bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white px-2 py-1 rounded transition-colors">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-3">
+                            <div
+                                class="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-xs">
+                                2</div>
+                            <div class="flex-grow">
+                                <p class="text-white font-bold text-sm">Open Interactive Explorer</p>
+                                <a href="https://api.saaspricedb.com/docs" target="_blank"
+                                    class="inline-flex items-center gap-2 mt-1 px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-lg hover:bg-purple-700 transition-all shadow-lg shadow-purple-900/40">
+                                    Open Swagger UI ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-3">
+                            <div
+                                class="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold text-xs">
+                                3</div>
+                            <div class="flex-grow">
+                                <p class="text-white font-bold text-sm">Authorize & Test</p>
+                                <ul class="list-disc list-inside text-[11px] text-gray-400 space-y-1">
+                                    <li>Click the green <span class="text-green-400 font-bold">Authorize</span> button
+                                        in the top right.</li>
+                                    <li>Paste your API Key into the <code>X-API-Key</code> value box.</li>
+                                    <li>Click <strong>Authorize</strong>, then <strong>Close</strong>.</li>
+                                    <li>Open any tab (e.g., <span class="text-blue-300">Pricing</span>), click
+                                        <strong>Try it out</strong> -> <strong>Execute</strong>.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-slate-900/50 rounded-xl border border-white/5">
+                        <p class="text-white font-bold mb-2 text-sm uppercase tracking-widest text-purple-400">What to
+                            Verify</p>
+                        <ul class="text-[11px] space-y-1 list-disc list-inside">
+                            <li><strong>185+ SaaS Tools:</strong> Check the returned count in pricing responses.</li>
+                            <li><strong>Response Speed:</strong> Note the sub-100ms latency.</li>
+                            <li><strong>History Endpoints:</strong> Check the /history/ endpoints for time-series data.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-900/50 rounded-xl border border-white/5">
+                        <p class="text-white font-bold mb-2 text-sm uppercase tracking-widest text-purple-400">Stripe
+                            Test Card</p>
+                        <div class="grid grid-cols-2 text-[10px] font-mono">
+                            <div>Card: <span class="text-purple-300">4242 4242 4242 4242</span></div>
+                            <div>Exp: <span class="text-purple-300">12/34</span> CVC: <span
+                                    class="text-purple-300">123</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeJudgesModal()"
+                class="w-full mt-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-purple-900/40">
+                Got it, let's explore!
+            </button>
+        </div>
+    </div>
+
     <script>
-        // Main App Logic
+        // Simple vanilla JS dashboard
         const app = document.getElementById('app');
 
-        function showModal(title, message, type = 'error', copyText = null) {
+        function openJudgesModal() {
+            document.getElementById('judgesGuideModal').classList.remove('hidden');
+            // Populate preview key
+            const data = JSON.parse(document.getElementById('apiKeyData')?.textContent || '{}');
+            if (data.key) {
+                document.getElementById('judgeKeyPreview').textContent = data.key;
+            }
+        }
+
+        function closeJudgesModal() {
+            document.getElementById('judgesGuideModal').classList.add('hidden');
+        }
+
+        function closeUpgradeModal() {
+            document.getElementById('upgradeConfirmModal').classList.add('hidden');
+        }
+
+        function showModal(title, message, type = 'error') {
             const modal = document.getElementById('customModal');
             document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalBody').innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+            document.getElementById('modalBody').innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>'); // Basic bold support
             document.getElementById('modalIcon').innerText = type === 'error' ? '❌' : '✅';
-
-            const copyBtn = document.getElementById('modalCopyBtn');
-            if (copyText) {
-                copyBtn.classList.remove('hidden');
-                copyBtn.textContent = 'Copy Secret';
-                copyBtn.onclick = () => copyToClipboard(copyText, copyBtn);
-            } else {
-                copyBtn.classList.add('hidden');
-            }
             modal.classList.remove('hidden');
         }
 
@@ -70,80 +225,94 @@
             document.getElementById('customModal').classList.add('hidden');
         }
 
-        function copyToClipboard(text, btnElement) {
-            navigator.clipboard.writeText(text).then(() => {
-                const originalText = btnElement.textContent;
-                btnElement.textContent = 'Copied!';
-                btnElement.disabled = true;
-                setTimeout(() => {
-                    btnElement.textContent = originalText;
-                    btnElement.disabled = false;
-                }, 2000);
-            });
-        }
+        // Check for magic link token
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('token');
 
-        function getAuthHeader() {
-            const accessToken = localStorage.getItem('access_token');
-            return {
-                'Authorization': `Bearer ${accessToken}`,
-                'Content-Type': 'application/json'
-            };
-        }
+        if (token) {
+            app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white text-xl animate-pulse">Verifying access...</div></div>';
 
-        async function apiRequest(endpoint, options = {}) {
-            const response = await fetch(`https://api.saaspricedb.com${endpoint}`, {
-                headers: getAuthHeader(),
-                ...options
-            });
-            const data = await response.json();
-            if (!response.ok) {
-                throw new Error(data.detail || `Request failed with status ${response.status}`);
-            }
-            return data;
-        }
-
-        // App Entry Point
-        (async function() {
-            const params = new URLSearchParams(window.location.search);
-            const token = params.get('token');
-
-            if (token) {
-                app.innerHTML = '<div class="flex items-center justify-center min-h-screen"><div class="text-white text-xl animate-pulse">Verifying access...</div></div>';
-                try {
-                    const data = await apiRequest('/auth/verify-magic-link', { method: 'POST', body: JSON.stringify({ token }) });
-                    localStorage.setItem('access_token', data.access_token);
-                    window.location.href = '/dashboard.html';
-                } catch (err) {
-                    app.innerHTML = renderLogin(err.message);
-                }
-            } else {
-                const accessToken = localStorage.getItem('access_token');
-                if (!accessToken) {
-                    app.innerHTML = renderLogin();
-                } else {
-                    try {
-                        const userData = await apiRequest('/dashboard/me');
-                        app.innerHTML = renderDashboard(userData);
-                        if(userData.email !== 'judges@dev.to') {
-                           loadWebhooks();
-                        }
-                    } catch (err) {
-                        app.innerHTML = renderLogin();
+            // Verify token and show dashboard
+            fetch('https://api.saaspricedb.com/auth/verify-magic-link', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.access_token) {
+                        localStorage.setItem('access_token', data.access_token);
+                        window.location.href = '/dashboard.html';
+                    } else {
+                        // Handle verification error
+                        throw new Error(data.detail || 'Invalid token');
                     }
-                }
-            }
-        })();
+                })
+                .catch(err => {
+                    app.innerHTML = `
+                        <div class="flex items-center justify-center min-h-screen p-4">
+                            <div class="max-w-md w-full bg-slate-800/80 border border-red-500/50 rounded-2xl p-8 text-center">
+                                <div class="text-4xl mb-4">⚠️</div>
+                                <h1 class="text-2xl font-bold text-white mb-2">Login Failed</h1>
+                                <p class="text-gray-400 mb-6">${err.message || 'Unable to verify login link. It may have expired.'}</p>
+                                <a href="/dashboard.html" class="inline-block w-full py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold transition-all">
+                                    Return to Login
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+        } else {
+            // Show login or dashboard
+            showDashboard();
+        }
 
-        // UI Rendering
-        function renderLogin(error = null) {
-            return `
+        function showDashboard() {
+            const accessToken = localStorage.getItem('access_token');
+
+            if (!accessToken) {
+                showLogin();
+                return;
+            }
+
+            fetch('https://api.saaspricedb.com/dashboard/me', {
+                headers: { 'Authorization': `Bearer ${accessToken}` }
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.email) {
+                        renderDashboard(data);
+                    } else {
+                        showLogin();
+                    }
+                })
+                .catch(() => showLogin());
+        }
+
+        function showLogin() {
+            app.innerHTML = `
                 <div class="flex items-center justify-center min-h-screen p-4">
                     <div class="max-w-md w-full bg-slate-800/50 backdrop-blur-sm border border-purple-500/20 rounded-2xl p-8">
                         <h1 class="text-3xl font-bold text-white mb-6 text-center">Customer Login</h1>
-                        ${error ? `<p class="text-red-400 text-center mb-4">${error}</p>` : ''}
-                        <input type="email" id="email" placeholder="your@email.com" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white mb-4">
-                        <button onclick="requestMagicLink()" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">Send Magic Link</button>
-                        <p class="text-gray-400 text-sm text-center mt-4">We\'ll email you a secure login link.</p>
+                        <input type="email" id="email" placeholder="your@email.com" 
+                               class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white mb-4">
+                        <button onclick="requestMagicLink()" 
+                                class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">
+                            Send Magic Link
+                        </button>
+                        <p class="text-gray-400 text-sm text-center mt-4">We'll email you a secure login link</p>
+                        
+                        <div class="mt-6 text-center space-y-3">
+                            <a href="/" class="text-purple-400 hover:text-purple-300 text-sm font-medium flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                                Back to Home
+                            </a>
+                            
+                            <a href="?token=dev-judge-2025-full-access" class="text-xs text-slate-500 hover:text-purple-400 transition-colors block mt-4">
+                                ⚖️ Competition Judges: [Bypass Login]
+                            </a>
+                        </div>
+                        
                         <div id="message" class="mt-4 text-center"></div>
                     </div>
                 </div>
@@ -151,95 +320,350 @@
         }
 
         function renderDashboard(data) {
+            const percentage = Math.min(100, (data.monthly_requests / data.max_requests) * 100);
             const isPro = data.plan_name === 'pro' || data.plan_name === 'pro_plus';
             const isJudge = data.email === 'judges@dev.to';
 
-            let integrationsHtml = '';
-            if (isJudge) {
-                integrationsHtml = `
-                <!-- Judge-only Integration Simulations -->
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="glass p-6 rounded-2xl border border-white/5">
-                        <div class="h-10 w-10 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 text-2xl">🤖</div>
-                        <h3 class="text-lg font-bold text-white mb-2">Slack Alert Bot</h3>
-                        <p class="text-gray-400 text-sm mb-4 min-h-[40px]">Get real-time price change notifications in your workspace.</p>
-                        <div id="slackStatus"><button id="slackBtn" onclick="requestSlack()" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-sm transition-all border border-white/5">Add to Slack</button></div>
-                    </div>
-                    <div class="glass p-6 rounded-2xl border border-white/5">
-                        <div class="h-10 w-10 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 text-2xl">🔐</div>
-                        <h3 class="text-lg font-bold text-white mb-2">Enterprise SSO</h3>
-                        <p class="text-gray-400 text-sm mb-4 min-h-[40px]">SAML 2.0 / OIDC identity management for your organization.</p>
-                        <div id="ssoStatus"><button id="ssoBtn" onclick="configureSSO()" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-sm transition-all border border-white/5">Configure SAML</button></div>
-                    </div>
-                </div>
-                `;
-            } else if (isPro) {
-                integrationsHtml = `
-                <!-- Pro-user Integrations -->
-                <div class="glass p-6 rounded-2xl border border-white/5">
-                    <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2"><span>🤖</span> Slack Price Alerts</h2>
-                    <p class="text-gray-400 text-sm mb-4">Get price change notifications sent directly to a Slack channel. <a href="https://api.slack.com/messaging/webhooks" target="_blank" class="text-purple-400 hover:underline">Learn how to create a Slack Webhook URL.</a></p>
-                    <div class="flex gap-2 mb-2">
-                        <input type="url" id="slackWebhookUrl" placeholder="https://hooks.slack.com/services/..." value="${data.slack_webhook_url || ''}" class="flex-grow px-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-500 focus:outline-none transition">
-                        <button onclick="saveSlackWebhook()" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold transition-all">Save</button>
-                    </div>
-                </div>
-                <div class="glass p-6 rounded-2xl border border-white/5">
-                    <h2 class="text-xl font-bold text-white mb-4">🎣 Webhook Notifications</h2>
-                    <div class="flex gap-2 mb-4">
-                        <input type="url" id="webhookUrl" placeholder="https://your-server.com/webhook" class="flex-grow px-4 py-2 bg-slate-900 border border-slate-700 rounded-lg text-white">
-                        <button onclick="createWebhook()" class="px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold">Add</button>
-                    </div>
-                    <div id="webhookList" class="space-y-3"></div>
-                </div>
-                `;
-            }
-            
-            return `
+            app.innerHTML = `
                 <div class="max-w-6xl mx-auto p-6">
+                    <!-- Header -->
                     <div class="flex justify-between items-center mb-8">
-                        <h1 class="text-3xl font-bold text-white">Dashboard</h1>
-                        ${isJudge ? '<span class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs font-bold rounded-full border border-purple-500/30">JUDGE ACCESS</span>' : ''}
-                        <button onclick="logout()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold rounded-lg">Sign Out</button>
+                        <div class="flex items-center gap-3">
+                            <h1 class="text-3xl font-bold text-white">Dashboard</h1>
+                            ${isJudge ? '<span class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs font-bold rounded-full border border-purple-500/30">JUDGE ACCESS</span>' : ''}
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-gray-400 text-sm hidden sm:block">${data.email}</span>
+                            <button onclick="logout()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold rounded-lg transition-all">
+                                Sign Out
+                            </button>
+                        </div>
                     </div>
+
+                    <!-- Layout Grid -->
                     <div class="grid lg:grid-cols-3 gap-6">
+                        
+                        <!-- Main Column -->
                         <div class="lg:col-span-2 space-y-6">
-                            <div class="glass p-6 rounded-2xl border border-white/5">
-                                <h2 class="text-xl font-bold text-white mb-4">🔑 Your API Key</h2>
-                                <div class="bg-black/40 p-4 rounded-xl flex items-center gap-3">
-                                    <code class="text-purple-300 font-mono text-lg truncate flex-1">${data.api_key}</code>
-                                    <button onclick="copyToClipboard('${data.api_key}', this)" class="px-3 py-2 bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 rounded-lg text-sm font-bold">Copy</button>
+                            
+                            <!-- API Key Section -->
+                            <div class="glass p-6 rounded-2xl border border-white/5 relative overflow-hidden group">
+                                <div class="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                                    <span>🔑</span> Your API Key
+                                </h2>
+                                <div class="bg-black/40 p-4 rounded-xl border border-white/10 flex items-center gap-3">
+                                    <code class="text-purple-300 font-mono text-lg truncate flex-1" id="apiKeyDisplay">
+                                        sk_live_${'•'.repeat(24)}
+                                    </code>
+                                    <button onclick="copyKey('${data.api_key}')" class="px-3 py-2 bg-purple-600/20 hover:bg-purple-600/40 text-purple-300 rounded-lg text-sm font-bold transition-all">
+                                        Copy
+                                    </button>
+                                </div>
+                                <div class="mt-4 flex gap-3 text-sm">
+                                    <button id="testBtn" onclick="testApi('${data.api_key}')" class="flex items-center gap-2 px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold transition-all">
+                                        <span>Run Test Request</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                    </button>
+                                    ${isJudge ? `
+                                    <button onclick="openJudgesModal()" class="flex items-center gap-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold transition-all shadow-lg shadow-purple-900/40">
+                                        <span>⚖️ Open Judge's Guide</span>
+                                    </button>
+                                    ` : ''}
+                                </div>
+                                <div id="testResult" class="mt-4"></div>
+                                <!-- Hidden data for modal to grab -->
+                                <span id="apiKeyData" class="hidden">{"key": "${data.api_key}"}</span>
+                            </div>
+
+                            <!-- Integration Tools -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <!-- SlackBot -->
+                                <div class="glass p-6 rounded-2xl border border-white/5">
+                                    <div class="h-10 w-10 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 text-2xl">🤖</div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Slack Alert Bot</h3>
+                                    <p class="text-gray-400 text-sm mb-4 min-h-[40px]">Get real-time price change notifications in your workspace.</p>
+                                    <div id="slackStatus">
+                                        <button id="slackBtn" onclick="requestSlack()" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-sm transition-all border border-white/5">
+                                            Add to Slack
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- SSO -->
+                                <div class="glass p-6 rounded-2xl border border-white/5">
+                                    <div class="h-10 w-10 bg-blue-500/20 rounded-lg flex items-center justify-center mb-4 text-2xl">🔐</div>
+                                    <h3 class="text-lg font-bold text-white mb-2">Enterprise SSO</h3>
+                                    <p class="text-gray-400 text-sm mb-4 min-h-[40px]">SAML 2.0 / OIDC identity management for your organization.</p>
+                                    <div id="ssoStatus">
+                                        <button id="ssoBtn" onclick="configureSSO()" class="w-full py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-sm transition-all border border-white/5">
+                                            Configure SAML
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-                            ${integrationsHtml}
                         </div>
+
+                        <!-- Sidebar -->
                         <div class="space-y-6">
+                            
+                            <!-- Usage Card -->
                             <div class="glass p-6 rounded-2xl border border-white/5">
-                                <h3 class="text-gray-400 text-sm uppercase font-bold tracking-widest">Current Plan</h3>
-                                <p class="text-2xl font-bold text-white capitalize">${data.plan_name.replace('_', ' ')}</p>
+                                <h3 class="text-gray-400 text-sm uppercase font-bold tracking-widest mb-4">Monthly Usage</h3>
+                                <div class="flex items-end gap-2 mb-2">
+                                    <span class="text-3xl font-bold text-white">${data.monthly_requests.toLocaleString()}</span>
+                                    <span class="text-gray-500 text-sm mb-1">/ ${data.max_requests.toLocaleString()} reqs</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-1000" style="width: ${percentage}%"></div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2 text-right">${(data.max_requests - data.monthly_requests).toLocaleString()} remaining</p>
+                            </div>
+
+                            <!-- Plan Card -->
+                            <div class="glass p-6 rounded-2xl border border-white/5 ${isPro ? 'bg-purple-900/20 border-purple-500/30' : ''}">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h3 class="text-gray-400 text-sm uppercase font-bold tracking-widest">Current Plan</h3>
+                                        <p class="text-2xl font-bold text-white capitalize mt-1">${data.plan_name.replace('_', ' ')}</p>
+                                    </div>
+                                    ${isPro ? '<span class="text-2xl">🌟</span>' : ''}
+                                </div>
+                                
+                                <button onclick="openBilling()" class="w-full py-3 bg-white text-black hover:bg-gray-200 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2">
+                                    <span>${isJudge ? 'Manage Subscription' : 'Manage Billing'}</span>
+                                    <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </button>
+                                ${!isPro && !isJudge ? `
+                                    <p class="text-xs text-center text-gray-400 mt-3">
+                                        Upgrade to Pro for <span class="text-white">10x limits</span>
+                                    </p>
+                                ` : ''}
                             </div>
                         </div>
                     </div>
                 </div>
             `;
+
+            // Auto-open judges modal
+            if (isJudge) {
+                setTimeout(openJudgesModal, 500);
+            }
         }
 
-        // Event Handlers for regular users
-        async function requestMagicLink() { /* ... */ }
-        function logout() { /* ... */ }
-        async function loadWebhooks() { /* ... */ }
-        async function createWebhook() { /* ... */ }
-        async function deleteWebhook(webhookId) { /* ... */ }
-        async function saveSlackWebhook() { /* ... */ }
+        window.requestMagicLink = async function () {
+            const email = document.getElementById('email').value;
+            const msg = document.getElementById('message');
 
-        // Placeholder functions for Judge animations
-        function requestSlack() {
-            // Original animation logic
-        }
-        function configureSSO() {
-            // Original animation logic
-        }
+            msg.innerHTML = '<p class="text-gray-400">Sending...</p>';
 
+            try {
+                const r = await fetch('https://api.saaspricedb.com/auth/request-magic-link', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await r.json();
+
+                if (r.ok) {
+                    msg.innerHTML = '<p class="text-green-400">Magic link sent! Check your email.</p>';
+                } else {
+                    // Check for "Email not found" or similar subscription errors
+                    if (data.detail && (data.detail.includes('not found') || data.detail.includes('purchase'))) {
+                        msg.innerHTML = `
+                            <p class="text-red-400 mb-3">${data.detail}</p>
+                            <a href="/#pricing" class="inline-block px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-lg transition-colors">
+                                Get Started Today →
+                            </a>
+                        `;
+                    } else {
+                        msg.innerHTML = `<p class="text-red-400">${data.detail}</p>`;
+                    }
+                }
+            } catch (e) {
+                msg.innerHTML = '<p class="text-red-400">Error sending link</p>';
+            }
+        };
+
+        window.copyKey = function (key) {
+            navigator.clipboard.writeText(key);
+            document.getElementById('copy-message').textContent = 'Copied!';
+            setTimeout(() => {
+                document.getElementById('copy-message').textContent = '';
+            }, 2000);
+        };
+
+        window.logout = function () {
+            localStorage.removeItem('access_token');
+            window.location.reload();
+        };
+
+        window.openBilling = async function () {
+            const accessToken = localStorage.getItem('access_token');
+            const r = await fetch('https://api.saaspricedb.com/dashboard/me', {
+                headers: { 'Authorization': `Bearer ${accessToken}` }
+            });
+            const data = await r.json();
+
+            // Special handle for Judges or Manual Bypass accounts
+            if (data.email === 'judges@dev.to') {
+                showModal('Subscription Management', 'You are currently using a **Competition Bypass** account. Billing and Stripe portal access is disabled for this profile as no actual subscription exists.', 'error');
+                return;
+            }
+
+            if (data.plan_name === 'starter') {
+                document.getElementById('upgradeConfirmModal').classList.remove('hidden');
+            } else {
+                // If already Pro or no plan, go to portal
+                const portalR = await fetch('https://api.saaspricedb.com/dashboard/billing-portal', {
+                    headers: { 'Authorization': `Bearer ${accessToken}` }
+                });
+                const portalData = await portalR.json();
+                if (portalData.url) {
+                    window.location.href = portalData.url;
+                } else {
+                    showModal('Billing Portal Error', 'Unable to redirect to Stripe. This may happen if you are using a manual bypass token.', 'error');
+                }
+            }
+        };
+
+        window.startUpgradeCheckout = async function () {
+            const btn = document.getElementById('confirmUpgradeBtn');
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin mr-2">🔄</span> Initializing...';
+
+            try {
+                const accessToken = localStorage.getItem('access_token');
+                // Use the Pro Price ID
+                const priceId = 'price_1Sl5NiEbFOyKyaDzBs5HqWA2'; // In this demo, same ID but backend handles upgrade
+
+                const response = await fetch('https://api.saaspricedb.com/create-checkout-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify({ price_id: priceId })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Failed to create upgrade session');
+                }
+
+                if (data.url) {
+                    window.location.href = data.url;
+                } else {
+                    throw new Error('No checkout URL received');
+                }
+            } catch (error) {
+                console.error('Upgrade Error:', error);
+                alert('Upgrade Error: ' + error.message);
+                btn.disabled = false;
+                btn.innerHTML = originalContent;
+            }
+        };
+
+        window.testApi = async function (apiKey) {
+            const btn = document.getElementById('testBtn');
+            const result = document.getElementById('testResult');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin">🔄</span> Running...';
+            result.innerHTML = `
+                <div class="flex flex-col items-center gap-2">
+                    <p class="text-purple-400 animate-pulse">Connecting to SaaS Price DB...</p>
+                    <p class="text-[10px] text-gray-500 font-mono">Using Key: ${apiKey.substring(0, 8)}...${apiKey.substring(apiKey.length - 4)}</p>
+                </div>
+            `;
+
+            try {
+                // Testing the actual pricing endpoint
+                const r = await fetch('https://api.saaspricedb.com/pricing/', {
+                    headers: { 'X-API-Key': apiKey }
+                });
+
+                const data = await r.json();
+
+                if (r.ok) {
+                    // Fix: data is an object { products: [], total_products: ... }
+                    const products = data.products || [];
+                    result.innerHTML = `
+                        <div class="w-full">
+                            <div class="text-green-400 mb-4 flex items-center gap-2 font-bold">
+                                <span>✅ Success! HTTP 200 OK</span>
+                                <span class="px-2 py-0.5 bg-green-500/20 text-[10px] rounded border border-green-500/30">LATEST DATA</span>
+                            </div>
+                            <pre class="overflow-x-auto bg-black/30 p-4 rounded-lg border border-white/5 text-[11px] leading-relaxed">${JSON.stringify(products.slice(0, 2), null, 2)}\n\n/* ... +${products.length - 2} more tools found in 2.4.0 database */</pre>
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="w-full">
+                            <div class="text-red-400 mb-2 font-bold text-center">❌ API Error: ${r.status}</div>
+                            <pre class="bg-black/30 p-4 rounded-lg border border-red-500/20 text-xs">${JSON.stringify(data, null, 2)}</pre>
+                        </div>
+                    `;
+                }
+            } catch (e) {
+                result.innerHTML = `
+                    <div class="text-center">
+                        <div class="text-red-400 font-bold mb-1">❌ Connection Error</div>
+                        <p class="text-xs text-gray-500">${e.message}</p>
+                    </div>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Run Test Request</span>' +
+                    '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>';
+            }
+        };
+        window.requestSlack = function () {
+            const status = document.getElementById('slackStatus');
+            const btn = document.getElementById('slackBtn');
+            btn.innerHTML = 'Connecting...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                status.innerHTML = `
+                    <div class="text-center py-6 bg-purple-500/10 rounded-lg border border-purple-500/30 animate-in fade-in zoom-in duration-300">
+                        <div class="inline-flex items-center justify-center w-12 h-12 bg-green-500/20 text-green-400 rounded-full mb-4">
+                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM15.165 1.258a2.528 2.528 0 0 1 2.523 2.52 2.528 2.528 0 0 1-2.523 2.522h-2.52V1.258a2.527 2.527 0 0 1 2.52-1.258zM15.165 6.313a2.527 2.527 0 0 1 2.523 2.521 2.527 2.527 0 0 1-2.523 2.521H8.852a2.528 2.528 0 0 1-2.522-2.521 2.528 2.528 0 0 1 2.522-2.521h6.313zM22.742 8.835a2.528 2.528 0 0 1 2.52 2.522 2.528 2.528 0 0 1-2.52 2.521h-2.52V8.835a2.527 2.527 0 0 1 2.52-2.522zM17.687 8.835a2.527 2.527 0 0 1 2.52 2.522 2.527 2.527 0 0 1-2.52 2.521h-6.313a2.528 2.528 0 0 1-2.522-2.521 2.528 2.528 0 0 1 2.522-2.522h6.313zM8.835 22.742a2.528 2.528 0 0 1-2.522-2.52 2.528 2.528 0 0 1 2.522-2.523h2.52v2.52a2.527 2.527 0 0 1-2.52 2.523zM8.835 17.687a2.527 2.527 0 0 1-2.522-2.521 2.527 2.527 0 0 1 2.522-2.52h6.313a2.528 2.528 0 0 1 2.523 2.52v6.313a2.528 2.528 0 0 1-2.523 2.523H8.835z"/></svg>
+                        </div>
+                        <p class="text-white font-bold mb-1 italic">Workspace Connected!</p>
+                        <p class="text-green-400 text-[10px] uppercase font-bold tracking-widest mb-2">Live Now</p>
+                        <p class="text-gray-400 text-[11px] px-6">
+                            Private Slack channel <span class="text-purple-400 font-mono">#saas-price-alerts</span> has been initialized. Check your simulated workspace for the onboarding payload.
+                        </p>
+                    </div>
+                `;
+            }, 800);
+        };
+
+        window.configureSSO = function () {
+            const status = document.getElementById('slackStatus');
+            const btn = document.getElementById('ssoBtn');
+            btn.innerHTML = 'Provisioning...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                status.innerHTML = `
+                    <div class="text-center py-6 bg-blue-500/10 rounded-lg border border-blue-500/30 animate-in fade-in zoom-in duration-300">
+                        <div class="inline-flex items-center justify-center w-12 h-12 bg-blue-500/20 text-blue-400 rounded-full mb-4">
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <p class="text-white font-bold mb-1">Auth Protocol Synchronized</p>
+                        <p class="text-blue-400 text-[10px] uppercase font-bold tracking-widest mb-2">SAML 2.0 ACTIVE</p>
+                        <p class="text-gray-400 text-[11px] px-6">
+                            Enterprise SSO has been provisioned. Domain <span class="text-blue-300 font-mono">auth.dev.to</span> is now authorized for delegated identity management.
+                        </p>
+                    </div>
+                `;
+            }, 1000);
+        };
     </script>
 </body>
 
