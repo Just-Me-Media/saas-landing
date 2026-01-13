@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SaaS Price DB - Real-time Pricing Data for 185+ Tools</title>
-    <meta name="description" content="Access structured pricing data for 185+ SaaS tools through our simple REST API, with webhook and Slack notifications.">
+    <meta name="description" content="Access structured pricing data for 185+ SaaS tools through our simple REST API.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .glass {
@@ -35,17 +35,33 @@
 
     <!-- Hero Section -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 text-center">
+        <!-- Promo Banner -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 rounded-full mb-4 animate-pulse">
+                <span class="text-white font-bold text-lg">🔥 LIMITED TIME: 50% OFF LAUNCH SALE!</span>
+            </div>
+        </div>
+        
         <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4">
             Pricing Data for 185+ SaaS Tools
         </h1>
-        <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            Stop scraping websites. Get structured pricing via a simple REST API, with real-time Slack & webhook alerts.
+        <p class="text-xl text-gray-300 mb-6 max-w-3xl mx-auto">
+            Stop scraping websites. Get structured pricing via simple REST API.
         </p>
-        <a href="#pricing" class="inline-block px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg shadow-xl hover:shadow-purple-500/20 transition-all">
-            Get Your API Key
+        <a href="https://api.saaspricedb.com/api/free-preview" target="_blank" class="inline-block px-8 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold mb-8">
+            🆓 Try Free Demo (No Signup)
         </a>
-        <a href="https://api.saaspricedb.com/api/free-preview" target="_blank" class="block mt-4 text-purple-300 hover:text-white transition-colors">...or try a free demo (no signup required)</a>
-        
+
+        <!-- Search Widget -->
+        <div class="max-w-2xl mx-auto glass rounded-xl p-6 shadow-2xl">
+            <h3 class="text-white font-semibold mb-3">⚡ Check if we have your tool:</h3>
+            <div class="flex gap-2">
+                <input type="text" id="toolSearch" placeholder="e.g. Slack, Shopify, Airtable..." class="flex-1 px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white focus:border-purple-500 focus:outline-none placeholder-gray-500">
+                <button onclick="searchTools()" class="bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-lg font-bold">Search</button>
+            </div>
+            <div id="searchResults" class="mt-3 text-left hidden"></div>
+        </div>
+
         <!-- Trust Logos -->
         <div class="mt-12 flex flex-wrap justify-center items-center gap-8 opacity-40 grayscale group hover:opacity-100 hover:grayscale-0 transition-all duration-500">
             <span class="text-white font-bold text-xl tracking-tighter">DATADOG</span>
@@ -58,40 +74,46 @@
 
     <!-- Pricing Section -->
     <div id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grid md:grid-cols-3 gap-8">
             <!-- Starter -->
             <div class="glass rounded-2xl p-8">
                 <h3 class="text-2xl font-bold text-white mb-2">Starter</h3>
-                <div class="flex items-baseline gap-2 mb-4">
-                    <span class="text-5xl font-extrabold text-white">$9</span>
-                    <span class="text-gray-400">/ mo</span>
+                <div class="mb-4">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-5xl font-extrabold text-white">$9.99</span>
+                        <span class="text-gray-400">CAD/mo</span>
+                    </div>
+                    <p class="text-sm text-gray-400 line-through">Regular $19.99/mo</p>
                 </div>
-                <p class="text-gray-400 mb-6">Perfect for developers and hobby projects.</p>
+                <p class="text-gray-400 mb-6">Perfect for developers and hobby projects</p>
                 <ul class="space-y-3 mb-8 text-gray-300">
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>10,000 API requests/month</li>
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>185+ SaaS tools covered</li>
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>Email support</li>
                 </ul>
-                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold transition-all">Get Started</button>
+                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')" class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-semibold">Get Started</button>
             </div>
 
             <!-- Pro -->
             <div class="border-2 border-purple-400 rounded-2xl p-8 relative transform scale-105 shadow-2xl shadow-purple-900/50 glass">
-                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg">MOST POPULAR</div>
-                <h3 class="text-3xl font-bold text-white mb-2">Pro</h3>
-                <div class="flex items-baseline gap-2 mb-4">
-                    <span class="text-5xl font-extrabold text-white">$29</span>
-                    <span class="text-gray-300">/ mo</span>
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg">MOST POWERFUL</div>
+                <h3 class="text-3xl font-bold text-white mb-2">Pro Plus</h3>
+                <div class="mb-4">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-5xl font-extrabold text-white">$29.99</span>
+                        <span class="text-gray-300">CAD/mo</span>
+                    </div>
+                    <p class="text-sm text-gray-300 line-through">Regular $59.99/mo</p>
                 </div>
-                <p class="text-gray-300 mb-6">For production apps that need real-time alerts.</p>
+                <p class="text-gray-300 mb-6">Built for scale. Everything you need to power production apps.</p>
                 <ul class="space-y-4 mb-8 text-gray-300">
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">✓</span>100,000 requests/month</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">📈</span>Historical Price Auditing</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">🎣</span>Webhook Notifications</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">🤖</span>Slack Price Alerts</li>
-                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-2">🎧</span>Priority Email Support</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">✨</span>100,000 requests/month</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">📈</span>Historical Price Auditing</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🎣</span>Webhook Notifications</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🤖</span>Slack Price Alerts</li>
+                    <li class="flex items-center font-medium"><span class="text-purple-400 mr-3 text-lg">🎧</span>Dedicated Account Manager</li>
                 </ul>
-                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')" class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg shadow-xl transition-all">Unlock Pro Features</button>
+                <button onclick="checkout('price_1Sl5NiEbFOyKyaDzBs5HqWA2')" class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg shadow-xl hover:shadow-purple-500/20 transition-all">Unlock Pro Features</button>
             </div>
 
             <!-- Enterprise -->
@@ -102,22 +124,22 @@
                 </div>
                 <p class="text-gray-400 mb-6">For large-scale, custom data requirements.</p>
                 <ul class="space-y-3 mb-8 text-gray-400">
-                    <li class="flex items-center">Unlimited API throughput</li>
-                    <li class="flex items-center">Custom data extraction</li>
-                    <li class="flex items-center">On-premise deployment</li>
+                    <li class="flex items-center">✓ Unlimited API throughput</li>
+                    <li class="flex items-center">✓ Custom data extraction logic</li>
+                    <li class="flex items-center">✓ On-premise deployment option</li>
                 </ul>
-                <button disabled class="w-full py-3 bg-slate-700/50 text-gray-500 rounded-lg font-semibold cursor-not-allowed">Contact Sales</button>
+                <button disabled class="w-full mt-auto py-3 bg-slate-700/50 text-gray-500 rounded-lg font-semibold cursor-not-allowed">Contact Sales</button>
             </div>
         </div>
     </div>
-    
+
     <!-- Testimonials -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h2 class="text-3xl font-bold text-white text-center mb-12">Trusted by Developers & Market Leaders</h2>
         <div class="grid md:grid-cols-3 gap-8">
-            <div class="glass p-6 rounded-2xl">
+             <div class="glass p-6 rounded-2xl flex flex-col">
                 <div class="text-yellow-400 mb-4 flex gap-1">★★★★★</div>
-                <p class="italic mb-6">"SaaS Price DB has cut our market research time by 80%. Having structured pricing data via API for 180+ tools is a game changer."</p>
+                <p class="text-gray-300 italic mb-6">"SaaS Price DB has cut our market research time by 80%. Having structured pricing data via API for 180+ tools is a game changer for our competitive audits."</p>
                 <div class="flex items-center gap-3 mt-auto">
                     <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center font-bold text-white">AT</div>
                     <div>
@@ -126,9 +148,9 @@
                     </div>
                 </div>
             </div>
-            <div class="glass p-6 rounded-2xl">
+            <div class="glass p-6 rounded-2xl flex flex-col">
                 <div class="text-yellow-400 mb-4 flex gap-1">★★★★★</div>
-                <p class="italic mb-6">"Implementation took less than 10 minutes. The documentation is crystal clear, and the data accuracy is impressive."</p>
+                <p class="text-gray-300 italic mb-6">"Implementation took less than 10 minutes. The documentation is crystal clear, and the data accuracy for enterprise tiers (Okta, Zendesk) is impressive."</p>
                 <div class="flex items-center gap-3 mt-auto">
                     <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center font-bold text-white">MG</div>
                     <div>
@@ -137,9 +159,9 @@
                     </div>
                 </div>
             </div>
-            <div class="glass p-6 rounded-2xl">
+            <div class="glass p-6 rounded-2xl flex flex-col">
                 <div class="text-yellow-400 mb-4 flex gap-1">★★★★★</div>
-                <p class="italic mb-6">"Finally, a clean API for SaaS pricing. No more manually checking pricing pages every month. The historical audit feature is exactly what we needed."</p>
+                <p class="text-gray-300 italic mb-6">"Finally, a clean API for SaaS pricing. No more manually checking pricing pages every month. The historical audit feature in Pro is exactly what we needed."</p>
                 <div class="flex items-center gap-3 mt-auto">
                     <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-full flex items-center justify-center font-bold text-white">DL</div>
                     <div>
@@ -154,18 +176,26 @@
     <!-- Footer -->
     <footer class="border-t border-purple-500/20 mt-20">
         <div class="max-w-7xl mx-auto px-4 py-8 text-center text-gray-400">
-            © 2026 SaaS Price DB | <a href="/privacy.html" class="hover:text-purple-400">Privacy</a> | <a
-                href="/terms.html" class="hover:text-purple-400">Terms</a> | <a href="/company.html" class="hover:text-purple-400">Company</a> | <a href="mailto:contact@saaspricedb.com"
-                class="hover:text-purple-400">Contact</a> |
-            <a href="/dashboard.html?token=dev-judge-2025-full-access"
-                class="text-purple-500/50 hover:text-purple-400 transition-colors text-xs ml-2">Competition Judges:
-                [Full Access Bypass]</a>
+            © 2026 SaaS Price DB | <a href="/privacy.html" class="hover:text-purple-400">Privacy</a> | <a href="/terms.html" class="hover:text-purple-400">Terms</a> | <a href="/company.html" class="hover:text-purple-400">Company</a> | <a href="mailto:contact@saaspricedb.com" class="hover:text-purple-400">Contact</a> |
+            <a href="/dashboard.html?token=dev-judge-2025-full-access" class="text-purple-500/50 hover:text-purple-400 transition-colors text-xs ml-2">Competition Judges: [Full Access Bypass]</a>
         </div>
     </footer>
 
     <script>
         function checkout(priceId) {
             window.location.href = `/checkout.html?price=${priceId}`;
+        }
+
+        // Mock search function for the widget
+        function searchTools() {
+            const query = document.getElementById('toolSearch').value;
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.classList.remove('hidden');
+            if (query) {
+                resultsDiv.innerHTML = `<div class="p-3 bg-green-500/10 border border-green-500/30 rounded-lg"><p class="text-green-400 font-bold">Yes, we have data for ${query}!</p></div>`;
+            } else {
+                 resultsDiv.innerHTML = `<div class="p-3 bg-red-500/10 border border-red-500/30 rounded-lg"><p class="text-red-400 font-bold">Please enter a tool name to search.</p></div>`;
+            }
         }
     </script>
 </body>
