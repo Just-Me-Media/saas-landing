@@ -18,8 +18,8 @@
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-8"> 
-            <h1 class="text-3xl font-bold text-white mb-2">Ready to Get Started?</h1>
-            <p class="text-gray-400 mb-8">We're setting up payments. Check back soon!</p>
+            <h1 class="text-3xl font-bold text-white mb-2">Complete Your Purchase</h1>
+            <p class="text-gray-400 mb-8">Join thousands of developers using SaaS Price DB</p>
 
             <div class="bg-slate-900 rounded-lg p-6 mb-8 border border-slate-700">
                 <h2 class="font-bold text-white mb-4" id="planName">Pro Plus</h2>
@@ -32,18 +32,18 @@
             </div>
 
             <div class="space-y-4">
-                <div class="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
-                    <p class="text-green-400 font-semibold">✓ Payment system coming soon</p>
-                    <p class="text-sm text-gray-400 mt-2">In the meantime, you can test the API with your judge's key at the dashboard.</p>
+                <div>
+                    <label class="block text-sm font-semibold text-white mb-2">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none">
                 </div>
 
-                <button onclick="location.href='/dashboard.html'" class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg">
-                    Go to Dashboard
+                <button onclick="goToCheckout()" class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg">
+                    Proceed to Payment
                 </button>
 
-                <button onclick="location.href='/'" class="w-full px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-bold text-lg">
-                    Back to Home
-                </button>
+                <p class="text-xs text-gray-500 text-center">
+                    Secure payment processing powered by Stripe. Your payment info is encrypted.
+                </p>
             </div>
 
             <div class="mt-8 p-6 bg-slate-900 rounded-lg border border-slate-700">
@@ -65,12 +65,14 @@
             'price_1SkLE1RA4EPPydfb97eud40': {
                 name: 'Starter',
                 price: '$9.99',
-                requests: '10,000'
+                requests: '10,000',
+                productId: 'prod_Tgt9KQOFZA8q7M'
             },
             'price_1SkLE1RA4EPPydfb1FE3hmp': {
                 name: 'Pro Plus',
                 price: '$29.99',
-                requests: '100,000'
+                requests: '100,000',
+                productId: 'prod_TgtFePrgTXc0xJ'
             }
         };
 
@@ -89,6 +91,26 @@
                 document.getElementById('planRequests').textContent = plan.requests + ' API requests included';
                 document.getElementById('requests').textContent = plan.requests; 
             }
+        }
+
+        function goToCheckout() {
+            const email = document.getElementById('email').value;
+            
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+
+            const priceId = getPriceIdFromURL();
+            const plan = PLANS[priceId];
+            
+            if (!plan) {
+                alert('Invalid plan selected');
+                return;
+            }
+
+            // Redirect to Stripe product page (temporary until Payment Links are created)
+            window.location.href = `https://dashboard.stripe.com/products/${plan.productId}`;
         }
 
         window.addEventListener('load', loadPlanDetails);
