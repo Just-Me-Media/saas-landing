@@ -396,7 +396,7 @@
                     content.innerHTML = html;
                 })
                 .catch(error => {
-                    content.innerHTML = `<div class="p-4 bg-red-500/10 border border-red-500/30 rounded"><p class="text-red-400"><strong>Error:</strong> Could not load demo data.</p><p class="text-sm text-gray-400 mt-2">Details: ${error.message}</p><p class="text-xs text-gray-500 mt-3">Make sure your Python API is running on port 8001 and the /api/free-preview endpoint is configured.</p></div>`;
+                    content.innerHTML = `<div class="p-4 bg-red-500/10 border border-red-500/30 rounded"><p class="text-red-400"><strong>Error:</strong> Could not load demo data.</p><p class="text-sm text-gray-400 mt-2">Details: ${error.message}</p><p class="text-xs text-gray-500 mt-3">The API appears to be unreachable. Please check your connection or contact support.</p></div>`;
                 });
         }
 
