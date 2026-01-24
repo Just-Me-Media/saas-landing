@@ -9,91 +9,6 @@
 </head>
 
 <body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-gray-300">
-    <!-- Judges Modal -->
-    <div id="judgesModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-        <div class="bg-slate-900 rounded-xl border border-purple-500/50 max-w-2xl w-full max-h-96 overflow-y-auto p-8">
-            <div class="flex justify-between items-center mb-6">
-                <h2 class="text-2xl font-bold text-white">⚖️ Judges' Cheat Sheet</h2>
-                <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">×</button>
-            </div>
-
-            <div class="space-y-6">
-                <div class="p-4 border-l-4 border-purple-500 bg-purple-500/10 rounded">
-                    <h3 class="font-bold text-white mb-2">🚀 Judge's Quick Start: Interactive API</h3>
-                    <p class="text-sm text-gray-300 mb-4">The core of SaaS Price DB is the <strong>API</strong>. We have
-                        built a fully interactive Swagger UI for you to test real endpoints immediately.</p>
-
-                    <div class="space-y-3">
-                        <div class="flex items-start gap-3">
-                            <div
-                                class="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-white text-sm font-bold">
-                                1</div>
-                            <div>
-                                <p class="font-semibold text-white">Copy your API Key</p>
-                                <p class="text-xs text-gray-400">You need this to authenticate in the explorer.</p>
-                                <div
-                                    class="mt-2 p-2 bg-slate-800 rounded text-xs font-mono text-purple-300 flex justify-between items-center">
-                                    <span>sk_live_judges_2026_special</span>
-                                    <button onclick="copyKey()"
-                                        class="ml-2 px-2 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded text-xs">Copy</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-3">
-                            <div
-                                class="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-white text-sm font-bold">
-                                2</div>
-                            <div>
-                                <p class="font-semibold text-white">Open Interactive Explorer</p>
-                                <a href="https://api.saaspricedb.com/docs" target="_blank"
-                                    class="inline-block mt-2 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded font-semibold text-sm">Open
-                                    Swagger UI ↗</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-3">
-                            <div
-                                class="flex-shrink-0 w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-white text-sm font-bold">
-                                3</div>
-                            <div>
-                                <p class="font-semibold text-white">Authorize & Test</p>
-                                <ul class="text-xs text-gray-400 mt-2 space-y-1">
-                                    <li>• Click the green <strong>Authorize</strong> button in the top right.</li>
-                                    <li>• Paste your API Key into the X-API-Key value box.</li>
-                                    <li>• Click <strong>Authorize</strong>, then <strong>Close</strong>.</li>
-                                    <li>• Open any endpoint (e.g., /pricing), click Try it out → Execute</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-4">
-                    <div class="p-4 bg-slate-800/50 rounded border border-slate-700">
-                        <p class="font-bold text-white mb-2">✅ WHAT TO VERIFY</p>
-                        <ul class="text-xs text-gray-400 space-y-1">
-                            <li>• 185+ SaaS Tools: Check the returned count in pricing responses.</li>
-                            <li>• Response Speed: Note the sub-100ms latency.</li>
-                            <li>• History Endpoints: Check the /history/ endpoints for time-series data.</li>
-                        </ul>
-                    </div>
-                    <div class="p-4 bg-slate-800/50 rounded border border-slate-700">
-                        <p class="font-bold text-white mb-2">💳 STRIPE TEST CARD</p>
-                        <p class="text-xs text-gray-400 font-mono">
-                            Card: 4242 4242 4242 4242<br>
-                            Exp: 12/34<br>
-                            CVC: 123
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <button onclick="closeModal()"
-                class="w-full mt-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold">Got
-                it, let's explore!</button>
-        </div>
-    </div>
 
     <nav class="border-b border-purple-500/20 backdrop-blur-sm bg-slate-900/50 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,9 +22,6 @@
                         Docs</a>
                     <a href="https://api.saaspricedb.com/docs" target="_blank"
                         class="text-sm hover:text-purple-400">Interactive API ↗</a>
-                    <button onclick="document.getElementById('judgesModal').classList.remove('hidden')"
-                        class="px-4 py-2 bg-purple-600/50 hover:bg-purple-600 text-white rounded-lg text-sm font-semibold">Judge's
-                        Reference</button>
                     <button onclick="location.href='/'"
                         class="px-4 py-2 bg-red-600/50 hover:bg-red-600 text-white rounded-lg font-semibold">Logout</button>
                 </div>
@@ -225,6 +137,7 @@
         const API_BASE = "https://api.saaspricedb.com";
         const urlParams = new URLSearchParams(window.location.search);
         const token = urlParams.get('token');
+        let userApiKey = '';
 
         async function initDashboard() {
             if (!token) {
@@ -241,17 +154,12 @@
 
                 if (response.ok) {
                     const user = await response.json();
+                    userApiKey = user.api_key;
                     document.getElementById('userEmail').textContent = user.email;
                     document.getElementById('planName').textContent = user.plan_name.toUpperCase();
                     document.getElementById('requestsUsed').textContent = `${user.monthly_requests} / ${user.max_requests}`;
                     document.getElementById('requestsRemaining').textContent = user.requests_remaining;
 
-                    // Update key in cheat sheet
-                    const keySpan = document.querySelector('#judgesModal span');
-                    if (keySpan && user.api_key) keySpan.textContent = user.api_key;
-
-                    document.getElementById('judgesModal').classList.add('hidden'); // Auto hide for real users
-                    if (user.email === 'judges@dev.to') document.getElementById('judgesModal').classList.remove('hidden');
                 } else {
                     console.error("Failed to fetch user data");
                 }
@@ -262,16 +170,6 @@
 
         window.onload = initDashboard;
 
-        function closeModal() {
-            document.getElementById('judgesModal').classList.add('hidden');
-        }
-
-        function copyKey() {
-            const key = document.querySelector('#judgesModal span').textContent;
-            navigator.clipboard.writeText(key).then(() => {
-                alert('API Key copied!');
-            });
-        }
 
         async function testAPI() {
             const resultsDiv = document.getElementById('testResults');
@@ -282,7 +180,7 @@
 
             try {
                 const response = await fetch(`${API_BASE}/api/free-preview`, {
-                    headers: { 'X-API-Key': document.querySelector('#judgesModal span').textContent }
+                    headers: { 'X-API-Key': userApiKey }
                 });
 
                 if (response.ok) {
