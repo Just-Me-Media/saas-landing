@@ -80,7 +80,7 @@
                             3</div>
                         <div>
                             <p class="font-semibold text-white">Enterprise Price Auditing</p>
-                            <p class="text-sm text-gray-400">Track how Okta, Snowflake, and 180+ others change pricing
+                            <p class="text-sm text-gray-400">Track how Okta, Snowflake, and 1000+ others change pricing
                                 over time.</p>
                         </div>
                     </div>
@@ -209,10 +209,9 @@
 
         async function initDashboard() {
             if (!token) {
-                // Not logged in or no token - for the demo we'll show dummy but let's try to fetch
-                if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-                    // Local dev helper
-                }
+                console.warn("No token found, redirecting to home...");
+                window.location.href = '/?msg=session_required';
+                return;
             }
 
             try {
@@ -228,19 +227,21 @@
                     document.getElementById('requestsUsed').textContent = `${user.monthly_requests} / ${user.max_requests}`;
                     document.getElementById('requestsRemaining').textContent = user.requests_remaining;
 
-                    // Populate Slack Webhook
                     if (user.slack_webhook_url) {
                         document.getElementById('slackWebhookUrl').value = user.slack_webhook_url;
                     }
-
-                    // Fetch and render custom webhooks
                     fetchWebhooks();
 
+                } else if (response.status === 401) {
+                    console.error("Invalid or expired session");
+                    window.location.href = '/?msg=session_expired';
                 } else {
-                    console.error("Failed to fetch user data");
+                    document.getElementById('userEmail').textContent = "Error loading profile. Please refresh.";
+                    document.getElementById('userEmail').className = "text-red-400";
                 }
             } catch (error) {
                 console.error("Error initializing dashboard:", error);
+                document.getElementById('userEmail').textContent = "Connection error. Retrying...";
             }
         }
 
