@@ -567,11 +567,22 @@
                 });
 
                 // Always show success to prevent email enumeration, unless 422
-                if (response.ok || response.status === 404) {
+                if (response.ok) {
                     msg.innerHTML = "<strong>Check your email!</strong><br>We sent you a magic link to sign in.";
                     msg.classList.remove('hidden');
                     msg.classList.replace('text-red-400', 'text-green-400');
                     document.getElementById('loginForm').classList.add('opacity-50', 'pointer-events-none');
+                } else if (response.status === 404) {
+                    // Help ghosted users find the way
+                    msg.innerHTML = `
+                        <strong>Account not found.</strong><br>
+                        It looks like you don't have access yet.<br>
+                        <button onclick="closeLoginModal(); openBetaModal();" class="mt-2 px-4 py-1.5 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-lg transition-colors">
+                            Apply for Beta Access
+                        </button>
+                    `;
+                    msg.classList.remove('hidden');
+                    msg.classList.replace('text-green-400', 'text-red-400');
                 } else {
                     const error = await response.json();
                     throw new Error(error.detail || "Error logging in");
