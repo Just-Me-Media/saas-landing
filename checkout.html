@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - SaaS Price DB</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
+
 <body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-gray-300">
     <nav class="border-b border-purple-500/20 backdrop-blur-sm bg-slate-900/50 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,7 +19,7 @@
     </nav>
 
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-8"> 
+        <div class="bg-slate-800/50 border border-purple-500/20 rounded-xl p-8">
             <h1 class="text-3xl font-bold text-white mb-2">Complete Your Purchase</h1>
             <p class="text-gray-400 mb-8">Join thousands of developers using SaaS Price DB</p>
 
@@ -25,7 +27,8 @@
                 <h2 class="font-bold text-white mb-4" id="planName">Pro Plus</h2>
                 <div class="flex justify-between items-center">
                     <div>
-                        <p class="text-4xl font-bold text-white mb-2"><span id="planPrice">$29.99</span><span class="text-lg text-gray-400">/month</span></p>
+                        <p class="text-4xl font-bold text-white mb-2"><span id="planPrice">$29.99</span><span
+                                class="text-lg text-gray-400">/month</span></p>
                         <p class="text-sm text-gray-400" id="planRequests">100,000 API requests included</p>
                     </div>
                     <div class="text-right">
@@ -36,7 +39,8 @@
             </div>
 
             <div class="space-y-4">
-                <button onclick="goToPayment()" class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg">
+                <button onclick="goToPayment()"
+                    class="w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-lg font-bold text-lg">
                     Subscribe Now
                 </button>
 
@@ -61,17 +65,15 @@
 
     <script>
         const PLANS = {
-            'price_1SkLE1RA4EPPydfb97eud40': {
+            'price_1SpIHaEbF0yKyaDzzdbRJFio': {
                 name: 'Starter',
                 price: '$9.99',
-                requests: '10,000',
-                paymentLink: 'https://buy.stripe.com/28E7sLgc1aZ9cpFcHE57W01'
+                requests: '10,000'
             },
-            'price_1SkLE1RA4EPPydfb1FE3hmp': {
+            'price_1SpIFTEbF0yKyaDzONfOCcu3': {
                 name: 'Pro Plus',
                 price: '$29.99',
-                requests: '100,000',
-                paymentLink: 'https://buy.stripe.com/14A7sL4tjc3d1L123057W00'
+                requests: '100,000'
             }
         };
 
@@ -88,23 +90,48 @@
                 document.getElementById('planName').textContent = plan.name;
                 document.getElementById('planPrice').textContent = plan.price;
                 document.getElementById('planRequests').textContent = plan.requests + ' API requests included';
-                document.getElementById('requests').textContent = plan.requests; 
+                document.getElementById('requests').textContent = plan.requests;
             }
         }
 
-        function goToPayment() {
+        async function goToPayment() {
             const priceId = getPriceIdFromURL();
             const plan = PLANS[priceId];
-            
+
             if (!plan) {
                 alert('Invalid plan selected');
                 return;
             }
 
-            window.location.href = plan.paymentLink;
+            const btn = document.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Redirecting to Secure Checkout...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('https://api.saaspricedb.com/create-checkout-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ price_id: priceId })
+                });
+
+                if (response.ok) {
+                    const { url } = await response.json();
+                    window.location.href = url;
+                } else {
+                    const err = await response.json();
+                    throw new Error(err.detail || 'Failed to create checkout session');
+                }
+            } catch (error) {
+                console.error('Checkout error:', error);
+                alert('Error starting checkout: ' + error.message);
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
         }
 
         window.addEventListener('load', loadPlanDetails);
     </script>
 </body>
+
 </html>
