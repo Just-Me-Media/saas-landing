@@ -356,13 +356,19 @@
             }
         }
 
-        // Allow Enter key to search
+        // Allow Enter key to search & check for demo trigger
         document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('toolSearch').addEventListener('keypress', function (e) {
                 if (e.key === 'Enter') {
                     searchTools();
                 }
             });
+
+            // Check for #demo or ?demo=1 in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            if (window.location.hash === '#demo' || urlParams.get('demo') === '1') {
+                openFreeDemo();
+            }
         });
 
         // Free demo modal handlers
