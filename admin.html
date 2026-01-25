@@ -47,6 +47,7 @@
                         <th class="p-4">Plan</th>
                         <th class="p-4">API Key</th>
                         <th class="p-4">Usage (Used/Max)</th>
+                        <th class="p-4">Program</th>
                         <th class="p-4">Created</th>
                         <th class="p-4">Actions</th>
                     </tr>
@@ -234,11 +235,33 @@
                         </div>
                     </td>
                     <td class="p-4 font-bold ${getUsageColor(user.usage)}">${user.usage}</td>
+                    <td class="p-4">
+                        ${user.starter_free ? `
+                            <div class="flex flex-col gap-1">
+                                <span class="px-2 py-0.5 rounded bg-purple-900 text-purple-200 text-[10px] font-black uppercase text-center">Founder</span>
+                                ${user.feedback_required ? `
+                                    <span class="text-[9px] text-pink-400 font-bold uppercase animate-pulse">Pending Feedback</span>
+                                ` : `
+                                    <span class="text-[9px] text-green-400 font-bold uppercase">Feedback Received</span>
+                                `}
+                            </div>
+                        ` : '<span class="text-gray-600 text-xs">-</span>'}
+                    </td>
                     <td class="p-4 text-gray-400 text-sm">${user.created}</td>
                     <td class="p-4">
-                        <button onclick="resetUsage(${user.id}, '${user.email}')" class="text-xs bg-red-900 hover:bg-red-700 text-red-200 px-3 py-1 rounded transition">
-                            Reset Usage
-                        </button>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="resetUsage(${user.id}, '${user.email}')" class="text-[10px] bg-red-900/50 hover:bg-red-700 text-red-100 px-3 py-1 rounded transition border border-red-500/30">
+                                Reset Usage
+                            </button>
+                            ${user.feedback_required ? `
+                                <a href="mailto:${user.email}?subject=Feedback on SaaS Price DB&body=Hi! I noticed you have been using the SaaS Price DB Starter API for about a week now... How has it been going? Any feedback or quotes for the homepage would be amazing!" class="text-[10px] bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded transition text-center font-bold">
+                                    Email Follow-up
+                                </a>
+                                <button onclick="markFeedbackReceived(${user.id}, '${user.email}')" class="text-[10px] bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded transition font-bold">
+                                    Mark Received
+                                </button>
+                            ` : ''}
+                        </div>
                     </td>
                 </tr>
             `).join('');
@@ -262,6 +285,21 @@
             });
             loadUsers();
             showModal("Success", "User usage has been reset to 0.", "success");
+        }
+
+        async function markFeedbackReceived(userId, email) {
+            if (!confirm(`Mark feedback as received for ${email}?`)) return;
+            const key = document.getElementById('adminKey').value;
+
+            const res = await fetch(`${API_URL}/users/${userId}/mark-feedback-received`, {
+                method: 'POST',
+                headers: { 'X-Admin-Key': key }
+            });
+
+            if (res.ok) {
+                showModal("Success", `Feedback recorded for ${email}. Their record has been updated.`, "success");
+                loadUsers();
+            }
         }
 
         function showModal(title, message, type = 'error') {
