@@ -35,8 +35,8 @@
             <button onclick="switchTab('users')" id="tab-users"
                 class="px-6 py-3 border-b-2 border-purple-500 font-bold text-purple-400">Manage Users</button>
             <button onclick="switchTab('beta')" id="tab-beta"
-                class="px-6 py-3 border-b-2 border-transparent hover:text-purple-300 transition-all font-bold text-gray-500">Beta
-                Applications</button>
+                class="px-6 py-3 border-b-2 border-transparent hover:text-purple-300 transition-all font-bold text-gray-500">Founder
+                Program</button>
         </div>
 
         <div id="usersView" class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl border border-gray-700">
@@ -72,7 +72,7 @@
                 </thead>
                 <tbody id="betaTable">
                     <tr>
-                        <td colspan="5" class="p-8 text-center text-gray-500">No beta applications yet</td>
+                        <td colspan="5" class="p-8 text-center text-gray-500">No founder applications yet</td>
                     </tr>
                 </tbody>
             </table>
@@ -195,7 +195,7 @@
         }
 
         async function approveBeta(requestId, email) {
-            if (!confirm(`Grant Beta Access to ${email}?`)) return;
+            if (!confirm(`Grant Founder Access to ${email}?`)) return;
             const key = document.getElementById('adminKey').value;
 
             const res = await fetch(`${API_URL}/beta-requests/${requestId}/approve`, {
@@ -204,7 +204,7 @@
             });
 
             if (res.ok) {
-                showModal("Success", `Approved ${email}! They will receive their API key via email.`, "success");
+                showModal("Success", `Welcome ${email} to the Founder Program! They will receive their invite via email.`, "success");
                 loadBetaRequests();
             }
         }
