@@ -56,22 +56,19 @@
                 </div>
 
                 <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
-                    Sanity-check your pricing — <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">before you
-                        ship
-                        your next plan.</span>
+                    Stop losing customers to <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">competitor price drops.</span>
                 </h1>
                 <p class="text-lg text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">
-                    Access verified, structured pricing data for 1000+ B2B tools instantly. Built for founders,
-                    researchers, and developers who need competitive intelligence without the mess of scraping.
+                    SaaS Price DB monitors 1,000+ competitors 24/7. Get real-time drift alerts in Slack the second they change their pricing—so you can react before your churn spikes.
                 </p>
 
                 <!-- Hero Search Widget -->
                 <div class="max-w-xl glass rounded-xl p-1.5 shadow-2xl mb-6 flex gap-2">
-                    <input type="text" id="toolSearch" placeholder="e.g. Slack, Shopify, Airtable..."
+                    <input type="text" id="toolSearch" placeholder="Which competitor should we monitor?..."
                         class="flex-1 px-4 py-3 bg-slate-900/80 border border-slate-700/50 rounded-lg text-white focus:border-purple-500 focus:outline-none placeholder-gray-500">
                     <button onclick="searchTools()"
-                        class="bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-lg font-bold transition-all hover:scale-105">Search</button>
+                        class="bg-purple-600 hover:bg-purple-700 text-white px-6 rounded-lg font-bold transition-all hover:scale-105">Monitor</button>
                 </div>
                 <div id="searchResults" class="mt-3 text-left hidden relative z-50"></div>
 
@@ -257,10 +254,10 @@
 
         <!-- Founder Early Access Section -->
         <div class="mt-12 text-center py-6 px-8 rounded-2xl bg-purple-900/10 border border-purple-500/20">
-            <h4 class="text-lg font-bold text-white mb-2">Early Access for Founders & Builders 🚀</h4>
+            <h4 class="text-lg font-bold text-white mb-2">Help Us Build the Ultimate Monitoring Engine 🚀</h4>
             <p class="text-sm text-gray-400 max-w-2xl mx-auto mb-4">
-                Actively building a SaaS or pricing tool? I’m offering free Starter access to teams who will use SaaS
-                Price DB in real projects and share honest feedback.
+                Are you an active builder? We’re offering free Starter access to teams who will integrate SaaS
+                Price DB alerts into their workflow and share honest feedback.
             </p>
             <button onclick="openBetaModal()"
                 class="text-purple-400 font-bold hover:text-purple-300 transition-colors text-sm underline decoration-purple-500/50 underline-offset-4">
@@ -468,7 +465,7 @@
                     </div>
                     <button type="submit" id="betaSubmitBtn"
                         class="w-full py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl font-bold shadow-lg transition-all">
-                        Generate My API Key →
+                        Activate My API Key →
                     </button>
                 </form>
                 <div id="betaMessage"
@@ -522,7 +519,7 @@
                 msg.classList.replace('text-green-400', 'text-red-400');
             } finally {
                 btn.disabled = false;
-                btn.innerText = 'Request Invite';
+                btn.innerText = 'Activate My API Key →';
             }
         }
     </script>
