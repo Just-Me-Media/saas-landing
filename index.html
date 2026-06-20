@@ -84,38 +84,89 @@
                 </div>
             </div>
 
-            <!-- Right Column: Integrated Trust & Stats (Replacing bulky logos) -->
+            <!-- Right Column: Premium Visual Verification & Slack Alert Mockup -->
             <div class="hidden lg:block space-y-6">
-                <div class="glass p-6 rounded-2xl border-purple-500/20">
-                    <div class="flex items-center gap-4 mb-4">
-                        <img src="img/william.jpeg" alt="William Commu"
-                            class="w-12 h-12 rounded-full border border-purple-500/50 object-cover">
-                        <div>
-                            <p class="text-white font-bold text-sm">William Commu</p>
-                            <p class="text-purple-400 text-xs font-bold uppercase tracking-wider">Founder @ 58</p>
+                <!-- Live Slack Alert Visual Mockup -->
+                <div class="glass rounded-2xl border-purple-500/30 overflow-hidden shadow-2xl">
+                    <!-- Fake Slack Header -->
+                    <div class="bg-slate-950/80 px-4 py-3 border-b border-purple-500/20 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 font-mono text-sm">#</span>
+                            <span class="text-white font-bold text-xs">competitor-pricing-alerts</span>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-800"></span>
                         </div>
                     </div>
-                    <p class="text-gray-400 text-sm italic">"I built this because I wanted to see if my SaaS products
-                        were priced competitively against the market."</p>
+                    <!-- Slack Message Content -->
+                    <div class="p-5 space-y-3 bg-slate-900/50">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center font-bold text-white text-xs shadow-md">
+                                SP
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-white text-xs font-bold">SaaS Price DB</span>
+                                    <span class="bg-purple-500/20 text-purple-300 text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">APP</span>
+                                    <span class="text-gray-500 text-[10px]">10:42 AM</span>
+                                </div>
+                                
+                                <div class="mt-2 pl-3 border-l-4 border-pink-500 space-y-2">
+                                    <p class="text-white font-bold text-sm">📉 Price Decrease Detected: Slack</p>
+                                    <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs pt-1">
+                                        <div>
+                                            <span class="text-gray-500 uppercase font-semibold text-[9px] tracking-wider">Plan</span>
+                                            <p class="text-gray-300 font-medium">Pro Tiers</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500 uppercase font-semibold text-[9px] tracking-wider">Billing Period</span>
+                                            <p class="text-gray-300 font-medium">Monthly</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500 uppercase font-semibold text-[9px] tracking-wider">Old Price</span>
+                                            <p class="text-gray-400 line-through">$8.75 USD</p>
+                                        </div>
+                                        <div>
+                                            <span class="text-gray-500 uppercase font-semibold text-[9px] tracking-wider">New Price</span>
+                                            <p class="text-green-400 font-bold">$7.25 USD</p>
+                                        </div>
+                                    </div>
+                                    <div class="pt-1">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-green-500/10 text-green-400 border border-green-500/20">
+                                            ● Live Tracking Active
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50">
+                <!-- Testimonial & Real DB Stats -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col justify-between">
                         <p class="text-white font-black text-2xl">1,039</p>
-                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Tools Tracked</p>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Tools in DB</p>
                     </div>
-                    <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50">
+                    <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col justify-between">
+                        <p class="text-white font-black text-2xl">Slack</p>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Live Scraped</p>
+                    </div>
+                    <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col justify-between">
                         <p class="text-white font-black text-2xl">24/7</p>
-                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Price Monitoring</p>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Price Alerts</p>
                     </div>
                 </div>
 
-                <div
-                    class="flex justify-between items-center px-4 opacity-50 grayscale hover:grayscale-0 transition-all">
-                    <span class="text-white font-bold text-xs">PRODUCT HUNT</span>
-                    <span class="text-white font-bold text-xs">STRIPE</span>
-                    <span class="text-white font-bold text-xs">HUBSPOT</span>
-                    <span class="text-white font-bold text-xs">OKTA</span>
+                <!-- Founder Trust Block -->
+                <div class="glass p-5 rounded-2xl border-purple-500/20 flex items-center gap-4">
+                    <img src="img/william.jpeg" alt="William Commu"
+                        class="w-10 h-10 rounded-full border border-purple-500/50 object-cover shrink-0">
+                    <div class="flex-1">
+                        <p class="text-gray-400 text-xs italic">"We track competitor pricing details so you can prevent churn before it happens."</p>
+                        <p class="text-white font-bold text-xs mt-1">William Commu <span class="text-purple-400 font-medium ml-1">Founder @ Just Me Media</span></p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -136,15 +187,9 @@
                 <p class="text-gray-400 text-sm mb-6 flex-1">We're scaling SaaS Price DB transparently. Join our
                     community on DEV.to where we share our AI scraping tech and roadmap.</p>
 
-                <div class="flex gap-4 mb-6">
-                    <div
-                        class="flex gap-1 items-center bg-slate-900/50 px-2.5 py-1 rounded-lg border border-pink-500/20">
-                        <span class="text-sm">❤️</span> <span class="text-white text-xs font-bold">2+</span>
-                    </div>
-                    <div
-                        class="flex gap-1 items-center bg-slate-900/50 px-2.5 py-1 rounded-lg border border-purple-500/20">
-                        <span class="text-sm">🦄</span> <span class="text-white text-xs font-bold">2+</span>
-                    </div>
+                <div class="flex gap-3 mb-6">
+                    <span class="text-xs bg-slate-800 text-purple-400 px-3 py-1 rounded-full border border-purple-500/10 font-mono">#buildinpublic</span>
+                    <span class="text-xs bg-slate-800 text-pink-400 px-3 py-1 rounded-full border border-pink-500/10 font-mono">#competitoralerts</span>
                 </div>
 
                 <a href="https://dev.to/nightowl/-saaspricedb-real-time-pricing-api-my-vibe-coding-journey-from-zero-experience-at-58-koe"
@@ -403,39 +448,90 @@
             const content = document.getElementById('demoContent');
             modal.classList.remove('hidden');
 
-            fetch('https://api.saaspricedb.com/api/free-preview')
-                .then(response => response.json())
-                .then(data => {
-                    let html = `<div class="space-y-6">
-                        <div class="p-4 bg-green-500/10 border border-green-500/30 rounded">
-                            <p class="text-green-400 font-bold">✓ ${data.message}</p>
-                        </div>
-                        <div class="grid gap-4">`;
+            const fallbackData = {
+                message: "Welcome to SaaS Price DB Free Preview",
+                sample_tools: [
+                    {
+                        name: "Slack",
+                        category: "Communication",
+                        pricing_model: "Per-user/month",
+                        plans: [
+                            {"name": "Free", "price": "$0"},
+                            {"name": "Pro", "price": "$8.75/user/month"},
+                            {"name": "Business+", "price": "$15/user/month"}
+                        ]
+                    },
+                    {
+                        name: "Stripe",
+                        category: "Payments",
+                        pricing_model: "Percentage + fixed",
+                        plans: [
+                            {"name": "Standard", "price": "2.9% + $0.30 per transaction"}
+                        ]
+                    },
+                    {
+                        name: "Datadog",
+                        category: "Monitoring",
+                        pricing_model: "Per-metric/month",
+                        plans: [
+                            {"name": "Pro", "price": "$15/host/month"},
+                            {"name": "Enterprise", "price": "Custom"}
+                        ]
+                    }
+                ],
+                total_tools: 1039,
+                api_requests_available: 10000
+            };
 
-                    data.sample_tools.forEach(tool => {
-                        html += `<div class="p-4 bg-slate-800/50 border border-purple-500/30 rounded-lg">
-                            <h4 class="text-white font-bold mb-2">${tool.name}</h4>
-                            <p class="text-sm text-gray-400 mb-3">${tool.category} • ${tool.pricing_model}</p>
-                            <div class="space-y-2">`;
+            function renderDemo(data, isLive) {
+                const liveBadge = isLive 
+                    ? `<span class="bg-green-500/20 text-green-400 border border-green-500/20 px-2 py-0.5 rounded text-[10px] font-bold">● LIVE API CONNECTED</span>`
+                    : `<span class="bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2 py-0.5 rounded text-[10px] font-bold">⚠ OFFLINE CACHED PREVIEW</span>`;
 
-                        tool.plans.forEach(plan => {
-                            html += `<div class="flex justify-between text-sm"><span class="text-gray-300">${plan.name}</span><span class="text-purple-400 font-semibold">${plan.price}</span></div>`;
-                        });
+                let html = `<div class="space-y-6">
+                    <div class="p-4 bg-purple-500/10 border border-purple-500/30 rounded flex justify-between items-center">
+                        <p class="text-purple-300 font-bold text-sm">${data.message}</p>
+                        ${liveBadge}
+                    </div>
+                    <div class="grid gap-4">`;
 
-                        html += `</div></div>`;
+                data.sample_tools.forEach(tool => {
+                    html += `<div class="p-4 bg-slate-800/50 border border-purple-500/30 rounded-lg">
+                        <h4 class="text-white font-bold mb-2">${tool.name}</h4>
+                        <p class="text-sm text-gray-400 mb-3">${tool.category} • ${tool.pricing_model}</p>
+                        <div class="space-y-2">`;
+
+                    tool.plans.forEach(plan => {
+                        html += `<div class="flex justify-between text-sm"><span class="text-gray-300">${plan.name}</span><span class="text-purple-400 font-semibold">${plan.price}</span></div>`;
                     });
 
-                    html += `</div>
-                        <div class="p-3 bg-slate-800/50 rounded border border-slate-700 text-xs text-gray-400">
-                            <p>📊 Total Tools: <span class="text-white font-bold">${data.total_tools}</span></p>
-                            <p>📈 API Requests Available: <span class="text-white font-bold">${data.api_requests_available.toLocaleString()}</span></p>
-                        </div>
-                    </div>`;
+                    html += `</div></div>`;
+                });
 
-                    content.innerHTML = html;
+                html += `</div>
+                    <div class="p-3 bg-slate-800/50 rounded border border-slate-700 text-xs text-gray-400 flex justify-between">
+                        <p>📊 Total Tools: <span class="text-white font-bold">${data.total_tools}</span></p>
+                        <p>📈 API Requests Available: <span class="text-white font-bold">${data.api_requests_available.toLocaleString()}</span></p>
+                    </div>
+                </div>`;
+
+                content.innerHTML = html;
+            }
+
+            // Fetch live API with a 3-second timeout, falling back gracefully to static mock
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+            fetch('https://api.saaspricedb.com/api/free-preview', { signal: controller.signal })
+                .then(response => response.json())
+                .then(data => {
+                    clearTimeout(timeoutId);
+                    renderDemo(data, true);
                 })
                 .catch(error => {
-                    content.innerHTML = `<div class="p-4 bg-red-500/10 border border-red-500/30 rounded"><p class="text-red-400"><strong>Error:</strong> Could not load demo data.</p><p class="text-sm text-gray-400 mt-2">Details: ${error.message}</p><p class="text-xs text-gray-500 mt-3">The API appears to be unreachable. Please check your connection or contact support.</p></div>`;
+                    clearTimeout(timeoutId);
+                    console.warn("Live API took too long or errored, loading offline cached demo:", error);
+                    renderDemo(fallbackData, false);
                 });
         }
 
