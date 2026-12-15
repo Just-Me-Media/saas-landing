@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaaS Price DB - 1000+ Structured SaaS Pricing API</title>
+    <title>SaaS Price DB - Scheduled SaaS Pricing Monitoring API</title>
     <meta name="description"
-        content="Access structured, real-time pricing data for 1000+ SaaS tools. The simple REST API for competitive audits, market analysis, and pricing intelligence.">
+        content="Scheduled monitoring of vendor SaaS pricing pages with price history, change alerts, and last-checked timestamps. REST API for competitive audits and pricing intelligence.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .glass {
@@ -51,8 +51,7 @@
                             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
                     </span>
-                    <span class="text-purple-200 text-xs font-semibold tracking-wide">v2.5 Live: Now Tracking 1000+
-                        Tools</span>
+                    <span class="text-purple-200 text-xs font-semibold tracking-wide">Scheduled checks: 61 tools under monitoring</span>
                 </div>
 
                 <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
@@ -60,7 +59,7 @@
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">competitor price drops.</span>
                 </h1>
                 <p class="text-lg text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">
-                    SaaS Price DB monitors 1,000+ competitors 24/7. Get real-time drift alerts in Slack the second they change their pricing—so you can react before your churn spikes.
+                    SaaS Price DB checks vendor pricing pages on a schedule for a curated set of 61 tools, records price history, and sends Slack/webhook alerts after a check detects a change. Every tool shows when it was last checked.
                 </p>
 
                 <!-- Hero Search Widget -->
@@ -73,7 +72,7 @@
                 <div id="searchResults" class="mt-3 text-left hidden relative z-50"></div>
 
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
-                    <p class="text-sm text-gray-500"><span class="text-green-400">●</span> Updated Today</p>
+                    <p class="text-sm text-gray-500"><span class="text-green-400">●</span> Last-checked time shown per tool</p>
                     <span class="text-gray-600 hidden sm:inline">|</span>
                     <a href="#pricing" class="text-sm text-purple-400 hover:text-purple-300">View Coverage →</a>
                     <button onclick="openBetaModal()"
@@ -146,16 +145,16 @@
                 <!-- Testimonial & Real DB Stats -->
                 <div class="grid grid-cols-3 gap-4">
                     <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col justify-between">
-                        <p class="text-white font-black text-2xl">1,039</p>
-                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Tools in DB</p>
+                        <p class="text-white font-black text-2xl">61</p>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Tools Monitored</p>
                     </div>
                     <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col justify-between">
-                        <p class="text-white font-black text-2xl">Slack</p>
-                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Live Scraped</p>
+                        <p class="text-white font-black text-2xl">Scheduled</p>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Scheduled Checks</p>
                     </div>
                     <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/50 flex flex-col justify-between">
-                        <p class="text-white font-black text-2xl">24/7</p>
-                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">Price Alerts</p>
+                        <p class="text-white font-black text-2xl">History</p>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest font-bold">+ Change Alerts</p>
                     </div>
                 </div>
 
@@ -221,7 +220,7 @@
                         <div class="text-2xl">🕵️</div>
                         <div>
                             <h4 class="text-white font-bold text-sm">Active Monitoring</h4>
-                            <p class="text-gray-500 text-xs">Sentry & daily scraping logic built-in.</p>
+                            <p class="text-gray-500 text-xs">Scheduled pricing-page checks with per-tool status.</p>
                         </div>
                     </div>
                 </div>
@@ -249,7 +248,7 @@
                 </div>
                 <ul class="space-y-3 mb-8 text-sm text-gray-300 flex-1">
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>10k API reqs/mo</li>
-                    <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>1000+ Tools</li>
+                    <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>61 monitored tools</li>
                     <li class="flex items-center"><span class="text-purple-400 mr-2">✓</span>Email support</li>
                 </ul>
                 <button data-price="price_1SpIHaEbF0yKyaDzzdbRJFio" onclick="checkout(this.getAttribute('data-price'))"
@@ -418,7 +417,7 @@
                     content.innerHTML = html;
                     modal.classList.remove('hidden');
                 } else {
-                    resultsDiv.innerHTML = `<div class="p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg"><p class="text-yellow-400 font-bold">⚠ We don't have data for "${query}" yet, but we're adding more daily!</p></div>`;
+                    resultsDiv.innerHTML = `<div class="p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg"><p class="text-yellow-400 font-bold">⚠ We don't have data for "${query}" yet, but request it and we'll add it to the monitored set.</p></div>`;
                     resultsDiv.classList.remove('hidden');
                 }
             } catch (error) {
@@ -479,7 +478,7 @@
                         ]
                     }
                 ],
-                total_tools: 1039,
+                total_tools: 61, // offline preview only: curated monitored set; live API returns the real count
                 api_requests_available: 10000
             };
 
